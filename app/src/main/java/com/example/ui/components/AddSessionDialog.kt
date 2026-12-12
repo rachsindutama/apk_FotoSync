@@ -40,7 +40,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MenuAnchorType
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -51,7 +50,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
@@ -63,14 +62,20 @@ import androidx.compose.ui.window.DialogProperties
 import androidx.documentfile.provider.DocumentFile
 import com.example.ui.theme.MonoBorder
 import com.example.ui.theme.MonoBorderStrong
+import com.example.ui.theme.MonoControlGradient
+import com.example.ui.theme.MonoFieldRim
 import com.example.ui.theme.MonoMuted
 import com.example.ui.theme.MonoOnWhite
+import com.example.ui.theme.MonoPanelGradient
 import com.example.ui.theme.MonoSilver
 import com.example.ui.theme.MonoSubtle
 import com.example.ui.theme.MonoSurface
 import com.example.ui.theme.MonoSurfaceElevated
 import com.example.ui.theme.MonoSurfaceHigh
 import com.example.ui.theme.MonoWhite
+import com.example.ui.theme.monoPanelRimBorder
+import com.example.ui.theme.monoRecessedBox
+import com.example.ui.theme.monoRecessedFieldColors
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -143,18 +148,7 @@ fun AddSessionDialog(
     }
 
     val isFolderSelected = !selectedFolderUri.isNullOrEmpty() && selectedFolderName.isNotBlank()
-
-    val fieldColors = OutlinedTextFieldDefaults.colors(
-        focusedBorderColor = MonoWhite,
-        unfocusedBorderColor = MonoBorder,
-        focusedLabelColor = MonoWhite,
-        unfocusedLabelColor = MonoMuted,
-        focusedTextColor = MonoWhite,
-        unfocusedTextColor = MonoWhite,
-        focusedTrailingIconColor = MonoWhite,
-        unfocusedTrailingIconColor = MonoMuted,
-        cursorColor = MonoWhite
-    )
+    val fieldColors = monoRecessedFieldColors()
 
     Dialog(
         onDismissRequest = onDismiss,
@@ -167,12 +161,14 @@ fun AddSessionDialog(
                 .widthIn(max = 420.dp),
             shape = RoundedCornerShape(24.dp),
             color = MonoSurface,
-            border = BorderStroke(1.dp, MonoBorder),
-            tonalElevation = 8.dp
+            border = monoPanelRimBorder(),
+            tonalElevation = 0.dp,
+            shadowElevation = 24.dp
         ) {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .background(MonoPanelGradient)
                     .padding(20.dp),
                 verticalArrangement = Arrangement.spacedBy(14.dp)
             ) {
@@ -184,9 +180,9 @@ fun AddSessionDialog(
                 ) {
                     Box(
                         modifier = Modifier
-                            .size(42.dp)
-                            .background(MonoSurfaceElevated, CircleShape)
-                            .border(1.dp, MonoBorderStrong, CircleShape),
+                            .size(44.dp)
+                            .background(MonoControlGradient, CircleShape)
+                            .border(1.dp, MonoFieldRim, CircleShape),
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(
@@ -222,28 +218,25 @@ fun AddSessionDialog(
 
                 HorizontalDivider(color = MonoBorder)
 
-                // Scrollable Form Content
+                // Scrollable Form Content with Recessed Dark-Well Input Fields
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
                         .weight(1f, fill = false)
                         .verticalScroll(rememberScrollState()),
-                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                    verticalArrangement = Arrangement.spacedBy(13.dp)
                 ) {
-                    // Existing Memory Folder Picker Card (Pure Monochrome)
+                    // Existing Memory Folder Picker Box (Recessed Obsidian + Crisp Rim)
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .heightIn(min = 56.dp)
-                            .clip(RoundedCornerShape(14.dp))
-                            .background(if (isFolderSelected) MonoSurfaceHigh else MonoSurfaceElevated)
-                            .border(
-                                width = if (isFolderSelected) 1.5.dp else 1.dp,
-                                color = if (isFolderSelected) MonoWhite else MonoBorderStrong,
-                                shape = RoundedCornerShape(14.dp)
+                            .heightIn(min = 60.dp)
+                            .monoRecessedBox(
+                                cornerRadius = 14.dp,
+                                isHighlighted = isFolderSelected
                             )
                             .clickable { folderPickerLauncher.launch(null) }
-                            .padding(12.dp)
+                            .padding(13.dp)
                             .testTag("pick_existing_folder_btn")
                     ) {
                         Row(
@@ -255,13 +248,28 @@ fun AddSessionDialog(
                                 verticalAlignment = Alignment.CenterVertically,
                                 modifier = Modifier.weight(1f)
                             ) {
-                                Icon(
-                                    imageVector = if (isFolderSelected) Icons.Default.CheckCircle else Icons.Default.FolderOpen,
-                                    contentDescription = "Pilih Folder di Memori",
-                                    tint = MonoWhite,
-                                    modifier = Modifier.size(22.dp)
-                                )
-                                Spacer(modifier = Modifier.width(10.dp))
+                                Box(
+                                    modifier = Modifier
+                                        .size(36.dp)
+                                        .background(
+                                            if (isFolderSelected) MonoWhite else MonoSurfaceElevated,
+                                            CircleShape
+                                        )
+                                        .border(
+                                            1.dp,
+                                            if (isFolderSelected) MonoWhite else MonoBorderStrong,
+                                            CircleShape
+                                        ),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Icon(
+                                        imageVector = if (isFolderSelected) Icons.Default.CheckCircle else Icons.Default.FolderOpen,
+                                        contentDescription = "Pilih Folder di Memori",
+                                        tint = if (isFolderSelected) MonoOnWhite else MonoWhite,
+                                        modifier = Modifier.size(19.dp)
+                                    )
+                                }
+                                Spacer(modifier = Modifier.width(12.dp))
                                 Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                                     Text(
                                         text = if (isFolderSelected) "Folder Sumber Terpilih" else "Pilih Folder di Memori Perangkat",
@@ -302,7 +310,7 @@ fun AddSessionDialog(
                         }
                     }
 
-                    // Client / Session Name Input
+                    // Client / Session Name Input (Recessed Well)
                     OutlinedTextField(
                         value = clientName,
                         onValueChange = { clientName = it },
@@ -311,12 +319,12 @@ fun AddSessionDialog(
                         modifier = Modifier
                             .fillMaxWidth()
                             .testTag("session_client_input"),
-                        shape = RoundedCornerShape(12.dp),
+                        shape = RoundedCornerShape(14.dp),
                         colors = fieldColors,
                         singleLine = true
                     )
 
-                    // Date Input
+                    // Date Input (Recessed Well)
                     OutlinedTextField(
                         value = sessionDate,
                         onValueChange = { sessionDate = it },
@@ -325,19 +333,18 @@ fun AddSessionDialog(
                             Icon(
                                 imageVector = Icons.Default.CalendarToday,
                                 contentDescription = null,
-                                tint = MonoSilver,
                                 modifier = Modifier.size(18.dp)
                             )
                         },
                         modifier = Modifier
                             .fillMaxWidth()
                             .testTag("session_date_input"),
-                        shape = RoundedCornerShape(12.dp),
+                        shape = RoundedCornerShape(14.dp),
                         colors = fieldColors,
                         singleLine = true
                     )
 
-                    // Session Category Dropdown
+                    // Session Category Dropdown (Recessed Well + Elevated Dropdown)
                     ExposedDropdownMenuBox(
                         expanded = isCategoryExpanded,
                         onExpandedChange = { isCategoryExpanded = !isCategoryExpanded },
@@ -352,7 +359,6 @@ fun AddSessionDialog(
                                 Icon(
                                     imageVector = Icons.Default.Category,
                                     contentDescription = null,
-                                    tint = MonoSilver,
                                     modifier = Modifier.size(18.dp)
                                 )
                             },
@@ -363,7 +369,7 @@ fun AddSessionDialog(
                                 .menuAnchor(MenuAnchorType.PrimaryNotEditable)
                                 .fillMaxWidth()
                                 .testTag("session_category_dropdown"),
-                            shape = RoundedCornerShape(12.dp),
+                            shape = RoundedCornerShape(14.dp),
                             colors = fieldColors,
                             singleLine = true
                         )
@@ -371,7 +377,9 @@ fun AddSessionDialog(
                         ExposedDropdownMenu(
                             expanded = isCategoryExpanded,
                             onDismissRequest = { isCategoryExpanded = false },
-                            modifier = Modifier.background(MonoSurfaceElevated)
+                            modifier = Modifier
+                                .background(MonoSurfaceElevated)
+                                .border(1.dp, MonoFieldRim, RoundedCornerShape(12.dp))
                         ) {
                             categories.forEach { cat ->
                                 val isSelected = (cat == selectedCategory)
@@ -398,24 +406,28 @@ fun AddSessionDialog(
                                         selectedCategory = cat
                                         isCategoryExpanded = false
                                     },
-                                    modifier = Modifier.testTag("category_option_$cat")
+                                    modifier = Modifier
+                                        .background(if (isSelected) MonoSurfaceHigh else Color.Transparent)
+                                        .testTag("category_option_$cat")
                                 )
                             }
                         }
                     }
 
-                    // Notes Input
+                    // Notes Input (Recessed Well)
                     OutlinedTextField(
                         value = notes,
                         onValueChange = { notes = it },
                         label = { Text("Catatan Lokasi / Paket") },
                         placeholder = { Text("Opsional, misal: Gedung Bidakara", color = MonoSubtle) },
                         modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(12.dp),
+                        shape = RoundedCornerShape(14.dp),
                         colors = fieldColors,
                         maxLines = 2
                     )
                 }
+
+                HorizontalDivider(color = MonoBorder)
 
                 // Bottom Action Row
                 Row(
@@ -426,10 +438,14 @@ fun AddSessionDialog(
                     OutlinedButton(
                         onClick = onDismiss,
                         shape = RoundedCornerShape(12.dp),
-                        border = BorderStroke(1.dp, MonoBorderStrong),
+                        border = BorderStroke(1.dp, MonoFieldRim),
+                        colors = ButtonDefaults.outlinedButtonColors(
+                            containerColor = MonoSurfaceElevated,
+                            contentColor = MonoSilver
+                        ),
                         modifier = Modifier.heightIn(min = 48.dp)
                     ) {
-                        Text("Batal", color = MonoSilver)
+                        Text("Batal", color = MonoSilver, fontWeight = FontWeight.SemiBold)
                     }
 
                     val canSubmit = isFolderSelected && clientName.isNotBlank() && sessionDate.isNotBlank()
@@ -456,8 +472,9 @@ fun AddSessionDialog(
                             containerColor = MonoWhite,
                             contentColor = MonoOnWhite,
                             disabledContainerColor = MonoSurfaceHigh,
-                            disabledContentColor = MonoSubtle
+                            disabledContentColor = MonoMuted
                         ),
+                        border = if (canSubmit) null else BorderStroke(1.dp, MonoBorderStrong),
                         shape = RoundedCornerShape(12.dp),
                         modifier = Modifier
                             .heightIn(min = 48.dp)

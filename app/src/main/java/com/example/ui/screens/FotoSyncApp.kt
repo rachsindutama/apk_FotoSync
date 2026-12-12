@@ -112,17 +112,31 @@ import com.example.ui.components.PhotoCard
 import com.example.ui.components.PhotoCarouselDialog
 import com.example.ui.components.SessionCard
 import com.example.ui.components.StudioSocialSettingsDialog
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Surface
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import com.example.ui.theme.MonoBorder
 import com.example.ui.theme.MonoBorderStrong
+import com.example.ui.theme.MonoControlGradient
+import com.example.ui.theme.MonoFieldRim
 import com.example.ui.theme.MonoMuted
 import com.example.ui.theme.MonoObsidian
 import com.example.ui.theme.MonoOnWhite
+import com.example.ui.theme.MonoPanelGradient
+import com.example.ui.theme.MonoPanelRim
 import com.example.ui.theme.MonoSilver
 import com.example.ui.theme.MonoSubtle
 import com.example.ui.theme.MonoSurface
 import com.example.ui.theme.MonoSurfaceElevated
 import com.example.ui.theme.MonoSurfaceHigh
 import com.example.ui.theme.MonoWhite
+import com.example.ui.theme.monoPanelRimBorder
+import com.example.ui.theme.monoRecessedBox
 import com.example.ui.viewmodel.FotoSyncViewModel
 import com.example.ui.viewmodel.PhotoFilter
 import kotlinx.coroutines.delay
@@ -503,15 +517,15 @@ fun TopStudioHeader(
     onOpenSocialSettings: () -> Unit,
     onOpenDownload: () -> Unit
 ) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(MonoSurface)
-            .border(1.dp, MonoBorder)
-            .padding(horizontal = 16.dp, vertical = 10.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.SpaceBetween
-    ) {
+    Column(modifier = Modifier.fillMaxWidth()) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(MonoPanelGradient)
+                .padding(horizontal = 16.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
         // App Brand & Session Indicator
         Row(
             verticalAlignment = Alignment.CenterVertically,
@@ -615,6 +629,8 @@ fun TopStudioHeader(
                 }
             }
         }
+        }
+        HorizontalDivider(color = MonoPanelRim, thickness = 1.dp)
     }
 }
 
@@ -737,16 +753,21 @@ fun SpeedDialActionItem(
         horizontalArrangement = Arrangement.End,
         modifier = Modifier.padding(end = 4.dp)
     ) {
-        // Label pill
-        Card(
-            shape = RoundedCornerShape(8.dp),
-            colors = CardDefaults.cardColors(containerColor = MonoSurface),
-            border = androidx.compose.foundation.BorderStroke(1.dp, MonoBorder),
-            elevation = CardDefaults.cardElevation(defaultElevation = 6.dp),
-            modifier = Modifier.clickable(onClick = onClick)
+        // Label pill (Layered satin charcoal with luminous rim)
+        Surface(
+            shape = RoundedCornerShape(10.dp),
+            color = MonoSurface,
+            border = monoPanelRimBorder(),
+            tonalElevation = 0.dp,
+            shadowElevation = 10.dp,
+            modifier = Modifier
+                .clip(RoundedCornerShape(10.dp))
+                .clickable(onClick = onClick)
         ) {
             Row(
-                modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
+                modifier = Modifier
+                    .background(MonoPanelGradient)
+                    .padding(horizontal = 12.dp, vertical = 8.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
@@ -783,7 +804,7 @@ fun SpeedDialActionItem(
             shape = CircleShape,
             modifier = Modifier
                 .size(44.dp)
-                .border(1.dp, MonoBorderStrong, CircleShape)
+                .border(1.dp, if (containerColor == MonoWhite) MonoWhite else MonoFieldRim, CircleShape)
                 .testTag(testTag)
         ) {
             Icon(
@@ -828,15 +849,14 @@ fun PhotoGallerySection(
                     Box(
                         modifier = Modifier
                             .size(84.dp)
-                            .background(MonoSurfaceElevated, CircleShape)
-                            .border(1.dp, MonoBorder, CircleShape),
+                            .monoRecessedBox(cornerRadius = 42.dp, isHighlighted = false),
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(
                             imageVector = Icons.Default.Folder,
                             contentDescription = null,
                             tint = MonoWhite,
-                            modifier = Modifier.size(42.dp)
+                            modifier = Modifier.size(40.dp)
                         )
                     }
                     Text(
@@ -963,10 +983,16 @@ fun FilterChipItem(
     Box(
         modifier = Modifier
             .clip(RoundedCornerShape(20.dp))
-            .background(if (isSelected) MonoWhite else MonoSurfaceElevated)
+            .then(
+                if (isSelected) {
+                    Modifier.background(MonoWhite)
+                } else {
+                    Modifier.background(MonoControlGradient)
+                }
+            )
             .border(
                 1.dp,
-                if (isSelected) MonoWhite else MonoBorder,
+                if (isSelected) MonoWhite else MonoFieldRim,
                 RoundedCornerShape(20.dp)
             )
             .clickable(onClick = onClick)
@@ -1096,53 +1122,105 @@ fun SessionsListSection(
 
     if (sessionToDelete != null) {
         val s = sessionToDelete!!
-        AlertDialog(
+        Dialog(
             onDismissRequest = { sessionToDelete = null },
-            containerColor = MonoSurface,
-            icon = {
-                Icon(
-                    imageVector = Icons.Default.Delete,
-                    contentDescription = null,
-                    tint = MonoWhite,
-                    modifier = Modifier.size(32.dp)
-                )
-            },
-            title = {
-                Text(
-                    text = "Hapus Sesi \"${s.clientName}\"?",
-                    color = MonoWhite,
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 18.sp
-                )
-            },
-            text = {
-                Text(
-                    text = "Sesi ini hanya akan dihapus dari daftar FotoSync. Folder dan file foto asli di memori perangkat (${s.folderName}) tetap aman dan tidak akan dihapus.",
-                    color = MonoSilver,
-                    fontSize = 14.sp
-                )
-            },
-            confirmButton = {
-                Button(
-                    onClick = {
-                        val id = s.id
-                        sessionToDelete = null
-                        onDeleteSession(id)
-                    },
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = MonoWhite,
-                        contentColor = MonoOnWhite
-                    ),
-                    shape = RoundedCornerShape(8.dp)
+            properties = DialogProperties(usePlatformDefaultWidth = false)
+        ) {
+            Surface(
+                modifier = Modifier
+                    .fillMaxWidth(0.90f)
+                    .widthIn(max = 460.dp),
+                shape = RoundedCornerShape(24.dp),
+                color = MonoSurface,
+                border = monoPanelRimBorder(),
+                tonalElevation = 0.dp,
+                shadowElevation = 24.dp
+            ) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .background(MonoPanelGradient)
+                        .padding(22.dp),
+                    verticalArrangement = Arrangement.spacedBy(16.dp)
                 ) {
-                    Text("Hapus Sesi", color = MonoOnWhite, fontWeight = FontWeight.Bold)
-                }
-            },
-            dismissButton = {
-                androidx.compose.material3.TextButton(onClick = { sessionToDelete = null }) {
-                    Text("Batal", color = MonoMuted)
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .size(44.dp)
+                                .background(MonoControlGradient, CircleShape)
+                                .border(1.dp, MonoFieldRim, CircleShape),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Delete,
+                                contentDescription = null,
+                                tint = MonoWhite,
+                                modifier = Modifier.size(22.dp)
+                            )
+                        }
+                        Text(
+                            text = "Hapus Sesi \"${s.clientName}\"?",
+                            color = MonoWhite,
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 17.sp,
+                            modifier = Modifier.weight(1f)
+                        )
+                    }
+
+                    HorizontalDivider(color = MonoBorder, thickness = 1.dp)
+
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .monoRecessedBox(cornerRadius = 14.dp)
+                            .padding(14.dp)
+                    ) {
+                        Text(
+                            text = "Sesi ini hanya akan dihapus dari daftar FotoSync. Folder dan file foto asli di memori perangkat (${s.folderName}) tetap aman dan tidak akan dihapus.",
+                            color = MonoSilver,
+                            fontSize = 13.sp,
+                            lineHeight = 19.sp
+                        )
+                    }
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.End),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        OutlinedButton(
+                            onClick = { sessionToDelete = null },
+                            colors = ButtonDefaults.outlinedButtonColors(
+                                containerColor = MonoSurfaceElevated,
+                                contentColor = MonoSilver
+                            ),
+                            border = BorderStroke(1.dp, MonoFieldRim),
+                            shape = RoundedCornerShape(12.dp),
+                            modifier = Modifier.heightIn(min = 48.dp)
+                        ) {
+                            Text("Batal", color = MonoSilver, fontWeight = FontWeight.SemiBold)
+                        }
+                        Button(
+                            onClick = {
+                                val id = s.id
+                                sessionToDelete = null
+                                onDeleteSession(id)
+                            },
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = MonoWhite,
+                                contentColor = MonoOnWhite
+                            ),
+                            shape = RoundedCornerShape(12.dp),
+                            modifier = Modifier.heightIn(min = 48.dp)
+                        ) {
+                            Text("Hapus Sesi", color = MonoOnWhite, fontWeight = FontWeight.Bold)
+                        }
+                    }
                 }
             }
-        )
+        }
     }
 }

@@ -1,6 +1,5 @@
 package com.example.ui.components
 
-import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -20,13 +19,11 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Photo
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -42,13 +39,15 @@ import coil.compose.AsyncImage
 import coil.request.ImageRequest
 import coil.size.Precision
 import com.example.data.model.PhotoItemEntity
-import com.example.ui.theme.MonoBorder
+import com.example.ui.theme.MonoInsetFocused
 import com.example.ui.theme.MonoMuted
 import com.example.ui.theme.MonoObsidian
 import com.example.ui.theme.MonoOnWhite
+import com.example.ui.theme.MonoPanelGradient
 import com.example.ui.theme.MonoSubtle
 import com.example.ui.theme.MonoSurface
 import com.example.ui.theme.MonoWhite
+import com.example.ui.theme.monoPanelRimBorder
 import java.io.File
 
 @Composable
@@ -59,10 +58,6 @@ fun PhotoCard(
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
-    val borderColor by animateColorAsState(
-        targetValue = if (photo.isClientLiked) MonoWhite else MonoBorder,
-        label = "borderColor"
-    )
 
     val imageRequest = remember(photo.id, photo.localUri) {
         if (photo.localUri.isEmpty()) {
@@ -85,24 +80,26 @@ fun PhotoCard(
         }
     }
 
-    Card(
+    val cardShape = RoundedCornerShape(18.dp)
+    Surface(
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(18.dp))
-            .border(1.5.dp, borderColor, RoundedCornerShape(18.dp))
+            .clip(cardShape)
             .clickable(onClick = onClick)
             .testTag("photo_card_${photo.id}"),
-        colors = CardDefaults.cardColors(containerColor = MonoSurface),
-        elevation = CardDefaults.cardElevation(defaultElevation = 3.dp),
-        shape = RoundedCornerShape(18.dp)
+        color = MonoSurface,
+        border = monoPanelRimBorder(isActive = photo.isClientLiked),
+        tonalElevation = 0.dp,
+        shadowElevation = if (photo.isClientLiked) 10.dp else 5.dp,
+        shape = cardShape
     ) {
-        Column {
-            // Cinematic Photo Preview (4:3 Aspect Ratio)
+        Column(modifier = Modifier.background(MonoPanelGradient)) {
+            // Cinematic Photo Preview (4:3 Aspect Ratio in Deep Obsidian Well)
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
                     .aspectRatio(4f / 3f)
-                    .background(MonoObsidian),
+                    .background(MonoInsetFocused),
                 contentAlignment = Alignment.Center
             ) {
                 if (imageRequest != null) {

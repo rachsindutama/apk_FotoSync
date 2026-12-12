@@ -462,16 +462,23 @@ class KtorLocalServer(
     <link rel="icon" type="image/svg+xml" href="$faviconSvgUri">
     <style>
         :root {
-            --bg: #09090B;
-            --surface: #121215;
-            --surface-elevated: #1B1B1F;
+            --bg: #070709;
+            --inset: #050507;
+            --surface: #131317;
+            --panel-top: #1A1A20;
+            --panel-bottom: #111115;
+            --surface-elevated: #1B1B21;
+            --surface-high: #23232A;
             --accent: #FFFFFF;
-            --on-accent: #09090B;
+            --on-accent: #070709;
             --silver: #E4E4E7;
             --text-primary: #FFFFFF;
-            --text-secondary: #9A9AA2;
-            --border: #2A2A30;
-            --border-strong: #3F3F46;
+            --text-secondary: #9E9EA7;
+            --border: #2C2C34;
+            --panel-rim: #3A3A44;
+            --field-rim: #52525E;
+            --inset-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.78), inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+            --panel-shadow: 0 18px 44px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.08);
         }
         * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
         body {
@@ -480,12 +487,12 @@ class KtorLocalServer(
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
             padding-bottom: 100px;
         }
-        /* Mandatory Follow Gate Overlay (Pure Monochrome) */
+        /* Mandatory Follow Gate Overlay (Pure Monochrome Layered Depth) */
         .follow-gate-overlay {
             position: fixed;
             inset: 0;
             z-index: 250;
-            background: radial-gradient(circle at top, rgba(255, 255, 255, 0.08), transparent 55%), #09090B;
+            background: radial-gradient(circle at top, rgba(255, 255, 255, 0.07), transparent 55%), #070709;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -497,11 +504,11 @@ class KtorLocalServer(
             max-width: 420px;
             max-height: 90vh;
             overflow-y: auto;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 22px;
+            background: linear-gradient(180deg, var(--panel-top) 0%, var(--surface) 50%, var(--panel-bottom) 100%);
+            border: 1px solid var(--field-rim);
+            border-radius: 24px;
             padding: 24px 20px;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+            box-shadow: var(--panel-shadow);
             text-align: center;
         }
         .gate-icon-wrap {
@@ -509,13 +516,13 @@ class KtorLocalServer(
             height: 64px;
             margin: 0 auto 10px;
             border-radius: 18px;
-            background: linear-gradient(135deg, #1A1A1E 0%, #070709 100%);
-            border: 1px solid rgba(255, 255, 255, 0.22);
+            background: linear-gradient(180deg, #040406 0%, #0C0C0F 100%);
+            border: 1px solid var(--field-rim);
             display: flex;
             align-items: center;
             justify-content: center;
             padding: 9px;
-            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+            box-shadow: var(--inset-shadow);
         }
         .gate-icon-wrap svg {
             width: 100%;
@@ -541,12 +548,13 @@ class KtorLocalServer(
             margin-bottom: 18px;
         }
         .gate-studio-box {
-            background: var(--surface-elevated);
-            border: 1px solid var(--border);
+            background: linear-gradient(180deg, #040406 0%, #0C0C0F 100%);
+            border: 1px solid var(--field-rim);
             border-radius: 14px;
             padding: 12px 14px;
             margin-bottom: 18px;
             text-align: left;
+            box-shadow: var(--inset-shadow);
         }
         .gate-studio-label {
             font-size: 11px;
@@ -576,8 +584,9 @@ class KtorLocalServer(
             min-height: 48px;
             padding: 12px 16px;
             border-radius: 14px;
-            background: var(--surface-elevated);
-            border: 1px solid var(--border-strong);
+            background: linear-gradient(180deg, #040406 0%, #0C0C0F 100%);
+            border: 1px solid var(--field-rim);
+            box-shadow: var(--inset-shadow);
             color: #FFFFFF;
             font-size: 14px;
             font-weight: 700;
@@ -587,18 +596,19 @@ class KtorLocalServer(
         }
         .gate-step-link:active { transform: scale(0.98); }
         .gate-step-link.clicked {
-            background: #232328;
+            background: linear-gradient(180deg, #1E1E24 0%, #141418 100%);
             border-color: #FFFFFF;
             color: #FFFFFF;
+            box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25);
         }
         .gate-confirm-btn {
             width: 100%;
             min-height: 48px;
             padding: 12px 16px;
             border-radius: 14px;
-            border: 1px solid var(--border);
-            background: var(--surface-elevated);
-            color: #52525B;
+            border: 1px solid var(--panel-rim);
+            background: linear-gradient(180deg, var(--surface-high) 0%, var(--surface-elevated) 100%);
+            color: #71717A;
             font-size: 14px;
             font-weight: 700;
             cursor: not-allowed;
@@ -608,6 +618,7 @@ class KtorLocalServer(
             background: var(--accent);
             border-color: var(--accent);
             color: var(--on-accent);
+            box-shadow: 0 6px 20px rgba(255, 255, 255, 0.18);
             cursor: pointer;
         }
         .gate-helper {
@@ -617,8 +628,9 @@ class KtorLocalServer(
         }
 
         header {
-            background: rgba(18, 18, 21, 0.94);
-            border-bottom: 1px solid var(--border);
+            background: linear-gradient(180deg, rgba(26, 26, 32, 0.96) 0%, rgba(17, 17, 21, 0.96) 100%);
+            border-bottom: 1px solid var(--panel-rim);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
             padding: 12px 16px;
             position: sticky;
             top: 0;
@@ -641,8 +653,9 @@ class KtorLocalServer(
             width: 36px;
             height: 36px;
             border-radius: 10px;
-            background: linear-gradient(135deg, #1A1A1E 0%, #070709 100%);
-            border: 1px solid rgba(255, 255, 255, 0.18);
+            background: linear-gradient(180deg, #040406 0%, #0C0C0F 100%);
+            border: 1px solid var(--field-rim);
+            box-shadow: var(--inset-shadow);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -688,8 +701,8 @@ class KtorLocalServer(
             line-height: 1;
             padding: 3px 6px;
             border-radius: 5px;
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.18);
+            background: var(--inset);
+            border: 1px solid var(--panel-rim);
             flex-shrink: 0;
         }
         .vendor-title {
@@ -723,10 +736,11 @@ class KtorLocalServer(
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            padding: 4px 10px;
+            padding: 5px 11px;
             border-radius: 999px;
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.25);
+            background: linear-gradient(180deg, #040406 0%, #0C0C0F 100%);
+            border: 1px solid var(--field-rim);
+            box-shadow: var(--inset-shadow);
             font-size: 12px;
             color: #FFFFFF;
             font-weight: 600;
@@ -742,13 +756,13 @@ class KtorLocalServer(
         .tabs {
             display: flex;
             gap: 8px;
-            padding: 10px 16px 4px;
+            padding: 12px 16px 4px;
             overflow-x: auto;
         }
         .tab-btn {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            color: var(--text-secondary);
+            background: linear-gradient(180deg, var(--surface-high) 0%, var(--surface-elevated) 100%);
+            border: 1px solid var(--field-rim);
+            color: var(--silver);
             padding: 8px 16px;
             border-radius: 20px;
             font-size: 13px;
@@ -759,11 +773,13 @@ class KtorLocalServer(
             align-items: center;
             gap: 6px;
             white-space: nowrap;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
         }
         .tab-btn.active {
             background: var(--accent);
             color: var(--on-accent);
             border-color: var(--accent);
+            box-shadow: 0 4px 14px rgba(255, 255, 255, 0.16);
         }
         .tab-btn.active.tab-liked {
             background: var(--accent);
@@ -782,22 +798,24 @@ class KtorLocalServer(
             .photo-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; }
         }
         .photo-card {
-            background: var(--surface);
-            border-radius: 14px;
+            background: linear-gradient(180deg, var(--panel-top) 0%, var(--panel-bottom) 100%);
+            border-radius: 16px;
             overflow: hidden;
-            border: 1px solid var(--border);
+            border: 1px solid var(--panel-rim);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.06);
             position: relative;
             display: flex;
             flex-direction: column;
         }
         .photo-card.is-liked {
-            border-color: #FFFFFF;
+            border: 1.5px solid #FFFFFF;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.2);
         }
         .photo-thumb-wrap {
             position: relative;
             width: 100%;
             padding-top: 75%;
-            background: #09090B;
+            background: #040406;
             cursor: pointer;
         }
         .photo-thumb {
@@ -820,9 +838,10 @@ class KtorLocalServer(
             width: 36px;
             height: 36px;
             border-radius: 50%;
-            background: rgba(9, 9, 11, 0.85);
+            background: rgba(7, 7, 9, 0.88);
             backdrop-filter: blur(8px);
-            border: 1px solid rgba(255, 255, 255, 0.28);
+            border: 1px solid var(--field-rim);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
             color: #FFFFFF;
             display: flex;
             align-items: center;
@@ -834,21 +853,22 @@ class KtorLocalServer(
         .like-badge-btn.liked {
             background: #FFFFFF;
             border-color: #FFFFFF;
-            color: #09090B;
+            color: #070709;
             transform: scale(1.06);
         }
         .dl-badge-btn:hover {
             background: #FFFFFF;
-            color: #09090B;
+            color: #070709;
             border-color: #FFFFFF;
         }
         .photo-footer {
-            padding: 8px 10px;
+            padding: 9px 11px;
             display: flex;
             align-items: center;
             justify-content: space-between;
             font-size: 11px;
             color: var(--text-secondary);
+            border-top: 1px solid var(--border);
         }
         .photo-name {
             font-weight: 600;
@@ -863,9 +883,10 @@ class KtorLocalServer(
             bottom: 0;
             left: 0;
             right: 0;
-            background: rgba(18, 18, 21, 0.96);
+            background: linear-gradient(180deg, rgba(26, 26, 32, 0.96) 0%, rgba(17, 17, 21, 0.98) 100%);
             backdrop-filter: blur(14px);
-            border-top: 1px solid var(--border);
+            border-top: 1px solid var(--panel-rim);
+            box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.65);
             padding: 10px 16px;
             display: flex;
             align-items: center;
@@ -895,8 +916,9 @@ class KtorLocalServer(
             font-weight: 700;
             font-size: 12px;
             padding: 9px 14px;
-            border-radius: 10px;
+            border-radius: 12px;
             border: 1px solid var(--accent);
+            box-shadow: 0 4px 14px rgba(255, 255, 255, 0.16);
             cursor: pointer;
             text-decoration: none;
             display: flex;
@@ -909,8 +931,8 @@ class KtorLocalServer(
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0, 0, 0, 0.96);
-            backdrop-filter: blur(10px);
+            background: rgba(4, 4, 6, 0.96);
+            backdrop-filter: blur(12px);
             z-index: 100;
             display: none;
             flex-direction: column;
@@ -928,10 +950,10 @@ class KtorLocalServer(
             align-items: center;
         }
         .lightbox-close {
-            background: rgba(255,255,255,0.14);
-            border: 1px solid rgba(255,255,255,0.2);
+            background: linear-gradient(180deg, var(--surface-high) 0%, var(--surface-elevated) 100%);
+            border: 1px solid var(--field-rim);
             color: #FFFFFF;
-            padding: 8px 14px;
+            padding: 8px 16px;
             border-radius: 20px;
             font-size: 14px;
             font-weight: 600;
@@ -940,14 +962,17 @@ class KtorLocalServer(
         .lightbox-img {
             max-width: 85vw;
             max-height: 65vh;
-            border-radius: 12px;
+            border-radius: 14px;
+            border: 1px solid var(--panel-rim);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
             object-fit: contain;
         }
         .lightbox-nav-btn {
             position: absolute;
-            background: rgba(255, 255, 255, 0.14);
+            background: linear-gradient(180deg, var(--surface-high) 0%, var(--surface-elevated) 100%);
             color: #FFFFFF;
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            border: 1px solid var(--field-rim);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
             width: 48px;
             height: 48px;
             border-radius: 50%;
@@ -957,9 +982,9 @@ class KtorLocalServer(
             justify-content: center;
             cursor: pointer;
             z-index: 110;
-            transition: background 0.2s;
+            transition: background 0.2s, border-color 0.2s;
         }
-        .lightbox-nav-btn:hover { background: rgba(255, 255, 255, 0.28); }
+        .lightbox-nav-btn:hover { background: #2A2A32; border-color: #FFFFFF; }
         .lightbox-nav-btn.prev { left: 10px; }
         .lightbox-nav-btn.next { right: 10px; }
         .lightbox-footer {
@@ -971,8 +996,8 @@ class KtorLocalServer(
             flex-wrap: wrap;
         }
         .lightbox-like-btn {
-            background: var(--surface-elevated);
-            border: 1.5px solid var(--border-strong);
+            background: linear-gradient(180deg, var(--surface-high) 0%, var(--surface-elevated) 100%);
+            border: 1.5px solid var(--field-rim);
             color: #FFFFFF;
             padding: 11px 22px;
             border-radius: 30px;
@@ -986,11 +1011,11 @@ class KtorLocalServer(
         .lightbox-like-btn.liked {
             background: #FFFFFF;
             border-color: #FFFFFF;
-            color: #09090B;
+            color: #070709;
         }
         .lightbox-dl-btn {
             background: #FFFFFF;
-            color: #09090B;
+            color: #070709;
             padding: 11px 22px;
             border-radius: 30px;
             font-size: 15px;

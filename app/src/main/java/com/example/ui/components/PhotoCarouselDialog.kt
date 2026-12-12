@@ -28,7 +28,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
@@ -42,14 +41,14 @@ import coil.compose.AsyncImage
 import coil.request.ImageRequest
 import coil.size.Precision
 import com.example.data.model.PhotoItemEntity
-import com.example.ui.theme.MonoBorder
+import com.example.ui.theme.MonoControlGradient
+import com.example.ui.theme.MonoFieldRim
 import com.example.ui.theme.MonoMuted
 import com.example.ui.theme.MonoObsidian
 import com.example.ui.theme.MonoOnWhite
 import com.example.ui.theme.MonoSubtle
-import com.example.ui.theme.MonoSurface
-import com.example.ui.theme.MonoSurfaceElevated
 import com.example.ui.theme.MonoWhite
+import com.example.ui.theme.monoRecessedBox
 import java.io.File
 
 @Composable
@@ -77,7 +76,8 @@ fun PhotoCarouselDialog(
             modifier = Modifier
                 .fillMaxSize()
                 .background(MonoObsidian),
-            color = MonoObsidian
+            color = MonoObsidian,
+            tonalElevation = 0.dp
         ) {
             Column(
                 modifier = Modifier
@@ -97,8 +97,8 @@ fun PhotoCarouselDialog(
                     IconButton(
                         onClick = onDismiss,
                         modifier = Modifier
-                            .background(MonoSurfaceElevated, CircleShape)
-                            .border(1.dp, MonoBorder, CircleShape)
+                            .background(MonoControlGradient, CircleShape)
+                            .border(1.dp, MonoFieldRim, CircleShape)
                             .size(48.dp)
                             .testTag("carousel_close_btn")
                     ) {
@@ -166,7 +166,7 @@ fun PhotoCarouselDialog(
                     }
                 }
 
-                // Clean Distraction-Free Full-Screen Horizontal Swipe Pager
+                // Clean Distraction-Free Full-Screen Horizontal Swipe Pager inside recessed stage
                 HorizontalPager(
                     state = pagerState,
                     modifier = Modifier
@@ -197,8 +197,7 @@ fun PhotoCarouselDialog(
                     Box(
                         modifier = Modifier
                             .fillMaxSize()
-                            .clip(RoundedCornerShape(20.dp))
-                            .background(MonoSurface),
+                            .monoRecessedBox(cornerRadius = 20.dp),
                         contentAlignment = Alignment.Center
                     ) {
                         if (imageRequest != null) {

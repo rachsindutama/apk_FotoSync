@@ -4,6 +4,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.Color
 
 private val DarkColorScheme = darkColorScheme(
     primary = MonoWhite,
@@ -24,8 +25,9 @@ private val DarkColorScheme = darkColorScheme(
     onSurface = MonoWhite,
     surfaceVariant = MonoSurfaceElevated,
     onSurfaceVariant = MonoMuted,
-    outline = MonoBorder,
-    outlineVariant = MonoBorderStrong,
+    surfaceTint = Color.Transparent, // Prevent M3 tonalElevation from washing dark dialogs to flat gray
+    outline = MonoFieldRim,
+    outlineVariant = MonoBorder,
     error = MonoWhite,
     onError = MonoOnWhite,
     errorContainer = MonoSurfaceHigh,
@@ -51,6 +53,7 @@ private val LightColorScheme = lightColorScheme(
     onSurface = LightTextPrimary,
     surfaceVariant = LightSurfaceElevated,
     onSurfaceVariant = LightTextSecondary,
+    surfaceTint = Color.Transparent,
     outline = LightSurfaceBorder,
     error = MonoObsidian,
     onError = MonoWhite

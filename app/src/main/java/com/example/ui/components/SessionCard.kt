@@ -21,10 +21,9 @@ import androidx.compose.material.icons.filled.DeleteOutline
 import androidx.compose.material.icons.filled.Folder
 import androidx.compose.material.icons.filled.FolderOpen
 import androidx.compose.material.icons.filled.QrCode
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -35,16 +34,19 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.data.model.PhotoSessionEntity
-import com.example.ui.theme.MonoBorder
-import com.example.ui.theme.MonoBorderStrong
+import com.example.ui.theme.MonoControlGradient
+import com.example.ui.theme.MonoFieldRim
+import com.example.ui.theme.MonoInset
 import com.example.ui.theme.MonoMuted
 import com.example.ui.theme.MonoOnWhite
+import com.example.ui.theme.MonoPanelGradient
+import com.example.ui.theme.MonoPanelRim
 import com.example.ui.theme.MonoSilver
 import com.example.ui.theme.MonoSubtle
 import com.example.ui.theme.MonoSurface
-import com.example.ui.theme.MonoSurfaceElevated
-import com.example.ui.theme.MonoSurfaceHigh
 import com.example.ui.theme.MonoWhite
+import com.example.ui.theme.monoPanelRimBorder
+import com.example.ui.theme.monoRecessedBox
 
 @Composable
 fun SessionCard(
@@ -58,25 +60,23 @@ fun SessionCard(
     onDelete: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Card(
+    val cardShape = RoundedCornerShape(16.dp)
+    Surface(
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
-            .border(
-                width = if (isSelected) 1.5.dp else 1.dp,
-                color = if (isSelected) MonoWhite else MonoBorder,
-                shape = RoundedCornerShape(16.dp)
-            )
+            .clip(cardShape)
             .clickable(onClick = onSelect)
             .testTag("session_card_${session.id}"),
-        colors = CardDefaults.cardColors(
-            containerColor = if (isSelected) MonoSurfaceElevated else MonoSurface
-        ),
-        shape = RoundedCornerShape(16.dp)
+        color = MonoSurface,
+        shape = cardShape,
+        border = monoPanelRimBorder(isActive = isSelected),
+        tonalElevation = 0.dp,
+        shadowElevation = if (isSelected) 12.dp else 5.dp
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
+                .background(MonoPanelGradient)
                 .padding(14.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween
@@ -85,17 +85,20 @@ fun SessionCard(
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier.weight(1f)
             ) {
-                // Folder Icon Box (Inverted White when selected)
+                // Folder Icon Medallion (Inverted White when selected, Raised Graphite when inactive)
                 Box(
                     modifier = Modifier
                         .size(44.dp)
-                        .background(
-                            if (isSelected) MonoWhite else MonoSurfaceHigh,
-                            CircleShape
+                        .then(
+                            if (isSelected) {
+                                Modifier.background(MonoWhite, CircleShape)
+                            } else {
+                                Modifier.background(MonoControlGradient, CircleShape)
+                            }
                         )
                         .border(
                             1.dp,
-                            if (isSelected) MonoWhite else MonoBorder,
+                            if (isSelected) MonoWhite else MonoFieldRim,
                             CircleShape
                         ),
                     contentAlignment = Alignment.Center
@@ -121,8 +124,8 @@ fun SessionCard(
                         Spacer(modifier = Modifier.width(8.dp))
                         Box(
                             modifier = Modifier
-                                .background(MonoSurfaceHigh, RoundedCornerShape(8.dp))
-                                .border(0.75.dp, MonoBorderStrong, RoundedCornerShape(8.dp))
+                                .background(MonoInset, RoundedCornerShape(8.dp))
+                                .border(0.75.dp, MonoPanelRim, RoundedCornerShape(8.dp))
                                 .padding(horizontal = 6.dp, vertical = 2.dp)
                         ) {
                             Text(
@@ -160,12 +163,14 @@ fun SessionCard(
                     }
 
                     if (isServerRunning && !serverUrl.isNullOrEmpty()) {
-                        Spacer(modifier = Modifier.height(4.dp))
+                        Spacer(modifier = Modifier.height(6.dp))
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(5.dp),
                             modifier = Modifier
+                                .monoRecessedBox(cornerRadius = 8.dp, isHighlighted = true)
                                 .clickable(onClick = onOpenServerDialog)
+                                .padding(horizontal = 8.dp, vertical = 4.dp)
                                 .testTag("session_server_url_${session.id}")
                         ) {
                             Box(
@@ -192,16 +197,19 @@ fun SessionCard(
                 IconButton(
                     onClick = onToggleServer,
                     modifier = Modifier
-                        .background(
-                            if (isServerRunning) MonoWhite else MonoSurfaceHigh,
-                            CircleShape
+                        .then(
+                            if (isServerRunning) {
+                                Modifier.background(MonoWhite, CircleShape)
+                            } else {
+                                Modifier.background(MonoControlGradient, CircleShape)
+                            }
                         )
                         .border(
                             1.dp,
-                            if (isServerRunning) MonoWhite else MonoBorderStrong,
+                            if (isServerRunning) MonoWhite else MonoFieldRim,
                             CircleShape
                         )
-                        .size(36.dp)
+                        .size(38.dp)
                         .testTag("session_server_btn_${session.id}")
                 ) {
                     Icon(
@@ -214,7 +222,7 @@ fun SessionCard(
 
                 IconButton(
                     onClick = onDelete,
-                    modifier = Modifier.size(36.dp)
+                    modifier = Modifier.size(38.dp)
                 ) {
                     Icon(
                         imageVector = Icons.Default.DeleteOutline,

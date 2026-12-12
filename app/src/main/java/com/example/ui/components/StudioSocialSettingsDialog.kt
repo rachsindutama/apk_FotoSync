@@ -38,7 +38,6 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -64,15 +63,19 @@ import com.example.data.model.SocialPlatform
 import com.example.data.model.SocialResolutionResult
 import com.example.data.model.StudioSocialProfile
 import com.example.ui.theme.MonoBorder
-import com.example.ui.theme.MonoBorderStrong
+import com.example.ui.theme.MonoControlGradient
+import com.example.ui.theme.MonoFieldRim
 import com.example.ui.theme.MonoMuted
 import com.example.ui.theme.MonoOnWhite
+import com.example.ui.theme.MonoPanelGradient
 import com.example.ui.theme.MonoSilver
 import com.example.ui.theme.MonoSubtle
 import com.example.ui.theme.MonoSurface
 import com.example.ui.theme.MonoSurfaceElevated
-import com.example.ui.theme.MonoSurfaceHigh
 import com.example.ui.theme.MonoWhite
+import com.example.ui.theme.monoPanelRimBorder
+import com.example.ui.theme.monoRecessedBox
+import com.example.ui.theme.monoRecessedFieldColors
 
 @Composable
 fun StudioSocialSettingsDialog(
@@ -117,17 +120,7 @@ fun StudioSocialSettingsDialog(
         if (activeHandleOrUrl.isBlank()) null else SocialLinkHelper.resolve(selectedPlatform, activeHandleOrUrl)
     }
 
-    val fieldColors = OutlinedTextFieldDefaults.colors(
-        focusedBorderColor = MonoWhite,
-        unfocusedBorderColor = MonoBorder,
-        focusedLabelColor = MonoWhite,
-        unfocusedLabelColor = MonoMuted,
-        focusedTextColor = MonoWhite,
-        unfocusedTextColor = MonoWhite,
-        errorBorderColor = MonoWhite,
-        errorLabelColor = MonoWhite,
-        cursorColor = MonoWhite
-    )
+    val fieldColors = monoRecessedFieldColors()
 
     Dialog(
         onDismissRequest = onDismiss,
@@ -141,11 +134,14 @@ fun StudioSocialSettingsDialog(
                 .imePadding(),
             shape = RoundedCornerShape(24.dp),
             color = MonoSurface,
-            border = BorderStroke(1.dp, MonoBorder)
+            border = monoPanelRimBorder(),
+            tonalElevation = 0.dp,
+            shadowElevation = 24.dp
         ) {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .background(MonoPanelGradient)
                     .padding(horizontal = 20.dp, vertical = 18.dp)
             ) {
                 // Header
@@ -156,9 +152,9 @@ fun StudioSocialSettingsDialog(
                 ) {
                     Box(
                         modifier = Modifier
-                            .size(40.dp)
-                            .background(MonoSurfaceElevated, CircleShape)
-                            .border(1.dp, MonoBorderStrong, CircleShape),
+                            .size(42.dp)
+                            .background(MonoControlGradient, CircleShape)
+                            .border(1.dp, MonoFieldRim, CircleShape),
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(
@@ -188,14 +184,17 @@ fun StudioSocialSettingsDialog(
                     }
                 }
 
-                Spacer(modifier = Modifier.height(12.dp))
+                HorizontalDivider(
+                    modifier = Modifier.padding(vertical = 12.dp),
+                    color = MonoBorder
+                )
 
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
                         .weight(1f, fill = false)
                         .verticalScroll(rememberScrollState()),
-                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                    verticalArrangement = Arrangement.spacedBy(11.dp)
                 ) {
                     OutlinedTextField(
                         value = vendorName,
@@ -213,7 +212,6 @@ fun StudioSocialSettingsDialog(
                             Icon(
                                 imageVector = Icons.Default.Storefront,
                                 contentDescription = null,
-                                tint = MonoSilver,
                                 modifier = Modifier.size(18.dp)
                             )
                         },
@@ -221,7 +219,7 @@ fun StudioSocialSettingsDialog(
                         modifier = Modifier
                             .fillMaxWidth()
                             .testTag("vendor_name_input"),
-                        shape = RoundedCornerShape(12.dp),
+                        shape = RoundedCornerShape(14.dp),
                         colors = fieldColors
                     )
 
@@ -258,15 +256,21 @@ fun StudioSocialSettingsDialog(
                                 modifier = Modifier
                                     .heightIn(min = 48.dp)
                                     .clip(RoundedCornerShape(12.dp))
-                                    .background(if (isSelected) MonoWhite else MonoSurfaceElevated)
+                                    .then(
+                                        if (isSelected) {
+                                            Modifier.background(MonoWhite)
+                                        } else {
+                                            Modifier.background(MonoControlGradient)
+                                        }
+                                    )
                                     .border(
-                                        1.dp,
-                                        when {
+                                        width = if (isSelected) 1.5.dp else 1.dp,
+                                        color = when {
                                             isSelected -> MonoWhite
-                                            isPlatformFilled -> MonoWhite.copy(alpha = 0.6f)
-                                            else -> MonoBorder
+                                            isPlatformFilled -> MonoWhite.copy(alpha = 0.7f)
+                                            else -> MonoFieldRim
                                         },
-                                        RoundedCornerShape(12.dp)
+                                        shape = RoundedCornerShape(12.dp)
                                     )
                                     .clickable {
                                         selectedPlatform = platform
@@ -327,7 +331,6 @@ fun StudioSocialSettingsDialog(
                             Icon(
                                 imageVector = if (selectedPlatform == SocialPlatform.WEBSITE) Icons.Default.Link else Icons.Default.AlternateEmail,
                                 contentDescription = null,
-                                tint = MonoSilver,
                                 modifier = Modifier.size(18.dp)
                             )
                         },
@@ -339,19 +342,18 @@ fun StudioSocialSettingsDialog(
                         modifier = Modifier
                             .fillMaxWidth()
                             .testTag("social_url_input"),
-                        shape = RoundedCornerShape(12.dp),
+                        shape = RoundedCornerShape(14.dp),
                         colors = fieldColors
                     )
 
-                    // Live Official URL Preview Card (100% Monochrome)
+                    // Live Official URL Preview Card (Recessed Box + Crisp Rim)
                     when (liveResolution) {
                         is SocialResolutionResult.Success -> {
                             Row(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .background(MonoSurfaceHigh, RoundedCornerShape(12.dp))
-                                    .border(1.dp, MonoWhite.copy(alpha = 0.5f), RoundedCornerShape(12.dp))
-                                    .padding(10.dp),
+                                    .monoRecessedBox(cornerRadius = 12.dp, isHighlighted = true)
+                                    .padding(11.dp),
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(8.dp)
                             ) {
@@ -383,9 +385,8 @@ fun StudioSocialSettingsDialog(
                             Box(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .background(MonoSurfaceElevated, RoundedCornerShape(12.dp))
-                                    .border(1.dp, MonoWhite, RoundedCornerShape(12.dp))
-                                    .padding(10.dp)
+                                    .monoRecessedBox(cornerRadius = 12.dp, isHighlighted = true)
+                                    .padding(11.dp)
                             ) {
                                 Text(
                                     text = liveResolution.message,
@@ -410,7 +411,6 @@ fun StudioSocialSettingsDialog(
                             Icon(
                                 imageVector = Icons.Default.Badge,
                                 contentDescription = null,
-                                tint = MonoSilver,
                                 modifier = Modifier.size(18.dp)
                             )
                         },
@@ -418,7 +418,7 @@ fun StudioSocialSettingsDialog(
                         modifier = Modifier
                             .fillMaxWidth()
                             .testTag("social_name_input"),
-                        shape = RoundedCornerShape(12.dp),
+                        shape = RoundedCornerShape(14.dp),
                         colors = fieldColors
                     )
 
@@ -496,13 +496,17 @@ fun StudioSocialSettingsDialog(
                 ) {
                     OutlinedButton(
                         onClick = onDismiss,
-                        border = BorderStroke(1.dp, MonoBorderStrong),
+                        border = BorderStroke(1.dp, MonoFieldRim),
+                        colors = ButtonDefaults.outlinedButtonColors(
+                            containerColor = MonoSurfaceElevated,
+                            contentColor = MonoSilver
+                        ),
                         shape = RoundedCornerShape(12.dp),
                         modifier = Modifier
                             .weight(1f)
                             .height(48.dp)
                     ) {
-                        Text("Batal", color = MonoMuted, fontWeight = FontWeight.SemiBold)
+                        Text("Batal", color = MonoSilver, fontWeight = FontWeight.SemiBold)
                     }
                     Button(
                         onClick = {
