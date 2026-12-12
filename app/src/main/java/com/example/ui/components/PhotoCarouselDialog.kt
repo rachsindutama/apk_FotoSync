@@ -1,6 +1,7 @@
 package com.example.ui.components
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -28,7 +29,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
@@ -42,8 +42,14 @@ import coil.compose.AsyncImage
 import coil.request.ImageRequest
 import coil.size.Precision
 import com.example.data.model.PhotoItemEntity
-import com.example.ui.theme.CrimsonHeart
-import com.example.ui.theme.StudioGold
+import com.example.ui.theme.MonoBorder
+import com.example.ui.theme.MonoMuted
+import com.example.ui.theme.MonoObsidian
+import com.example.ui.theme.MonoOnWhite
+import com.example.ui.theme.MonoSubtle
+import com.example.ui.theme.MonoSurface
+import com.example.ui.theme.MonoSurfaceElevated
+import com.example.ui.theme.MonoWhite
 import java.io.File
 
 @Composable
@@ -70,8 +76,8 @@ fun PhotoCarouselDialog(
         Surface(
             modifier = Modifier
                 .fillMaxSize()
-                .background(Color(0xFF0D0E12)),
-            color = Color(0xFF0D0E12)
+                .background(MonoObsidian),
+            color = MonoObsidian
         ) {
             Column(
                 modifier = Modifier
@@ -91,14 +97,15 @@ fun PhotoCarouselDialog(
                     IconButton(
                         onClick = onDismiss,
                         modifier = Modifier
-                            .background(Color(0xFF1F2430), CircleShape)
+                            .background(MonoSurfaceElevated, CircleShape)
+                            .border(1.dp, MonoBorder, CircleShape)
                             .size(48.dp)
                             .testTag("carousel_close_btn")
                     ) {
                         Icon(
                             imageVector = Icons.Default.Close,
                             contentDescription = "Tutup",
-                            tint = Color.White
+                            tint = MonoWhite
                         )
                     }
 
@@ -110,7 +117,7 @@ fun PhotoCarouselDialog(
                     ) {
                         Text(
                             text = currentPhoto?.fileName ?: "Foto Studio",
-                            color = Color.White,
+                            color = MonoWhite,
                             fontSize = 16.sp,
                             fontWeight = FontWeight.Bold,
                             maxLines = 1,
@@ -123,7 +130,7 @@ fun PhotoCarouselDialog(
                         }.joinToString(" • ")
                         Text(
                             text = subtitleParts,
-                            color = Color(0xFF9CA3AF),
+                            color = MonoMuted,
                             fontSize = 11.sp,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
@@ -135,7 +142,7 @@ fun PhotoCarouselDialog(
                         val badgeLabel = if (likeCount > 1) "$likeCount Guest" else "Guest"
                         Row(
                             modifier = Modifier
-                                .background(CrimsonHeart.copy(alpha = 0.9f), RoundedCornerShape(14.dp))
+                                .background(MonoWhite, RoundedCornerShape(14.dp))
                                 .padding(horizontal = 10.dp, vertical = 6.dp)
                                 .testTag("carousel_guest_liked_badge"),
                             verticalAlignment = Alignment.CenterVertically
@@ -143,13 +150,13 @@ fun PhotoCarouselDialog(
                             Icon(
                                 imageVector = Icons.Default.Favorite,
                                 contentDescription = "Disukai Guest",
-                                tint = Color.White,
+                                tint = MonoOnWhite,
                                 modifier = Modifier.size(14.dp)
                             )
                             Spacer(modifier = Modifier.width(4.dp))
                             Text(
                                 text = badgeLabel,
-                                color = Color.White,
+                                color = MonoOnWhite,
                                 fontSize = 11.sp,
                                 fontWeight = FontWeight.Bold
                             )
@@ -191,7 +198,7 @@ fun PhotoCarouselDialog(
                         modifier = Modifier
                             .fillMaxSize()
                             .clip(RoundedCornerShape(20.dp))
-                            .background(Color(0xFF14161C)),
+                            .background(MonoSurface),
                         contentAlignment = Alignment.Center
                     ) {
                         if (imageRequest != null) {
@@ -209,12 +216,12 @@ fun PhotoCarouselDialog(
                                 Icon(
                                     imageVector = Icons.Default.Photo,
                                     contentDescription = null,
-                                    tint = StudioGold.copy(alpha = 0.5f),
+                                    tint = MonoSubtle,
                                     modifier = Modifier.size(56.dp)
                                 )
                                 Text(
                                     text = photo.fileName,
-                                    color = Color(0xFF9CA3AF),
+                                    color = MonoMuted,
                                     fontSize = 14.sp,
                                     fontWeight = FontWeight.SemiBold
                                 )

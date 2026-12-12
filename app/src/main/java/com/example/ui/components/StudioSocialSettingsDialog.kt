@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -50,7 +51,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -63,8 +63,16 @@ import com.example.data.model.SocialLinkHelper
 import com.example.data.model.SocialPlatform
 import com.example.data.model.SocialResolutionResult
 import com.example.data.model.StudioSocialProfile
-import com.example.ui.theme.CrimsonHeart
-import com.example.ui.theme.StudioGold
+import com.example.ui.theme.MonoBorder
+import com.example.ui.theme.MonoBorderStrong
+import com.example.ui.theme.MonoMuted
+import com.example.ui.theme.MonoOnWhite
+import com.example.ui.theme.MonoSilver
+import com.example.ui.theme.MonoSubtle
+import com.example.ui.theme.MonoSurface
+import com.example.ui.theme.MonoSurfaceElevated
+import com.example.ui.theme.MonoSurfaceHigh
+import com.example.ui.theme.MonoWhite
 
 @Composable
 fun StudioSocialSettingsDialog(
@@ -85,7 +93,6 @@ fun StudioSocialSettingsDialog(
         )
     }
 
-    // Independent per-platform draft state so switching platforms never shares or overwrites text
     val draftUrls = remember {
         mutableStateMapOf<SocialPlatform, String>().apply {
             SocialPlatform.entries.forEach { platform ->
@@ -111,13 +118,15 @@ fun StudioSocialSettingsDialog(
     }
 
     val fieldColors = OutlinedTextFieldDefaults.colors(
-        focusedBorderColor = StudioGold,
-        unfocusedBorderColor = Color(0xFF2C3240),
-        focusedLabelColor = StudioGold,
-        unfocusedLabelColor = Color(0xFF9CA3AF),
-        focusedTextColor = Color.White,
-        unfocusedTextColor = Color.White,
-        cursorColor = StudioGold
+        focusedBorderColor = MonoWhite,
+        unfocusedBorderColor = MonoBorder,
+        focusedLabelColor = MonoWhite,
+        unfocusedLabelColor = MonoMuted,
+        focusedTextColor = MonoWhite,
+        unfocusedTextColor = MonoWhite,
+        errorBorderColor = MonoWhite,
+        errorLabelColor = MonoWhite,
+        cursorColor = MonoWhite
     )
 
     Dialog(
@@ -131,7 +140,8 @@ fun StudioSocialSettingsDialog(
                 .widthIn(max = 420.dp)
                 .imePadding(),
             shape = RoundedCornerShape(24.dp),
-            color = Color(0xFF181A20)
+            color = MonoSurface,
+            border = BorderStroke(1.dp, MonoBorder)
         ) {
             Column(
                 modifier = Modifier
@@ -147,20 +157,21 @@ fun StudioSocialSettingsDialog(
                     Box(
                         modifier = Modifier
                             .size(40.dp)
-                            .background(StudioGold.copy(alpha = 0.15f), CircleShape),
+                            .background(MonoSurfaceElevated, CircleShape)
+                            .border(1.dp, MonoBorderStrong, CircleShape),
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(
                             imageVector = Icons.Default.Public,
                             contentDescription = null,
-                            tint = StudioGold,
+                            tint = MonoWhite,
                             modifier = Modifier.size(22.dp)
                         )
                     }
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
                             text = "Link Sosial Media",
-                            color = Color.White,
+                            color = MonoWhite,
                             fontSize = 18.sp,
                             fontWeight = FontWeight.Bold,
                             maxLines = 1,
@@ -168,7 +179,7 @@ fun StudioSocialSettingsDialog(
                         )
                         Text(
                             text = "Atur link Sosial Media anda dari sini.",
-                            color = Color(0xFF9CA3AF),
+                            color = MonoMuted,
                             fontSize = 12.sp,
                             lineHeight = 16.sp,
                             maxLines = 2,
@@ -190,11 +201,11 @@ fun StudioSocialSettingsDialog(
                         value = vendorName,
                         onValueChange = { vendorName = it },
                         label = { Text("Nama Vendor / Studio") },
-                        placeholder = { Text("Contoh: PVS Photography", color = Color(0xFF6B7280)) },
+                        placeholder = { Text("Contoh: PVS Photography", color = MonoSubtle) },
                         supportingText = {
                             Text(
                                 text = "Ditampilkan di header halaman web tamu",
-                                color = Color(0xFF9CA3AF),
+                                color = MonoMuted,
                                 fontSize = 11.sp
                             )
                         },
@@ -202,7 +213,7 @@ fun StudioSocialSettingsDialog(
                             Icon(
                                 imageVector = Icons.Default.Storefront,
                                 contentDescription = null,
-                                tint = StudioGold,
+                                tint = MonoSilver,
                                 modifier = Modifier.size(18.dp)
                             )
                         },
@@ -222,14 +233,14 @@ fun StudioSocialSettingsDialog(
                     ) {
                         Text(
                             text = "Pilih Platform:",
-                            color = Color(0xFFD1D5DB),
+                            color = MonoSilver,
                             fontSize = 12.sp,
                             fontWeight = FontWeight.SemiBold
                         )
                         if (filledCount > 0) {
                             Text(
                                 text = "$filledCount platform terisi",
-                                color = Color(0xFF34D399),
+                                color = MonoWhite,
                                 fontSize = 11.sp,
                                 fontWeight = FontWeight.Bold
                             )
@@ -247,13 +258,13 @@ fun StudioSocialSettingsDialog(
                                 modifier = Modifier
                                     .heightIn(min = 48.dp)
                                     .clip(RoundedCornerShape(12.dp))
-                                    .background(if (isSelected) StudioGold else Color(0xFF222630))
+                                    .background(if (isSelected) MonoWhite else MonoSurfaceElevated)
                                     .border(
                                         1.dp,
                                         when {
-                                            isSelected -> StudioGold
-                                            isPlatformFilled -> Color(0xFF10B981).copy(alpha = 0.6f)
-                                            else -> Color(0xFF2C3240)
+                                            isSelected -> MonoWhite
+                                            isPlatformFilled -> MonoWhite.copy(alpha = 0.6f)
+                                            else -> MonoBorder
                                         },
                                         RoundedCornerShape(12.dp)
                                     )
@@ -271,14 +282,14 @@ fun StudioSocialSettingsDialog(
                                         modifier = Modifier
                                             .size(7.dp)
                                             .background(
-                                                if (isSelected) Color(0xFF121316) else Color(0xFF10B981),
+                                                if (isSelected) MonoOnWhite else MonoWhite,
                                                 CircleShape
                                             )
                                     )
                                 }
                                 Text(
                                     text = platform.displayName,
-                                    color = if (isSelected) Color(0xFF121316) else Color(0xFFD1D5DB),
+                                    color = if (isSelected) MonoOnWhite else MonoSilver,
                                     fontSize = 13.sp,
                                     fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium
                                 )
@@ -308,7 +319,7 @@ fun StudioSocialSettingsDialog(
                                 } else {
                                     "${selectedPlatform.exampleHandle} atau ${selectedPlatform.baseUrl}${selectedPlatform.exampleHandle.trimStart('@')}"
                                 },
-                                color = Color(0xFF6B7280),
+                                color = MonoSubtle,
                                 fontSize = 12.sp
                             )
                         },
@@ -316,13 +327,13 @@ fun StudioSocialSettingsDialog(
                             Icon(
                                 imageVector = if (selectedPlatform == SocialPlatform.WEBSITE) Icons.Default.Link else Icons.Default.AlternateEmail,
                                 contentDescription = null,
-                                tint = StudioGold,
+                                tint = MonoSilver,
                                 modifier = Modifier.size(18.dp)
                             )
                         },
                         isError = inputError != null,
                         supportingText = inputError?.let { err ->
-                            { Text(err, color = CrimsonHeart, fontSize = 11.sp) }
+                            { Text(err, color = MonoWhite, fontSize = 11.sp, fontWeight = FontWeight.SemiBold) }
                         },
                         singleLine = true,
                         modifier = Modifier
@@ -332,14 +343,14 @@ fun StudioSocialSettingsDialog(
                         colors = fieldColors
                     )
 
-                    // Live Official URL Preview Card for currently selected platform
+                    // Live Official URL Preview Card (100% Monochrome)
                     when (liveResolution) {
                         is SocialResolutionResult.Success -> {
                             Row(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .background(Color(0xFF064E3B).copy(alpha = 0.5f), RoundedCornerShape(12.dp))
-                                    .border(1.dp, Color(0xFF10B981).copy(alpha = 0.5f), RoundedCornerShape(12.dp))
+                                    .background(MonoSurfaceHigh, RoundedCornerShape(12.dp))
+                                    .border(1.dp, MonoWhite.copy(alpha = 0.5f), RoundedCornerShape(12.dp))
                                     .padding(10.dp),
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -347,19 +358,19 @@ fun StudioSocialSettingsDialog(
                                 Icon(
                                     imageVector = Icons.Default.CheckCircle,
                                     contentDescription = null,
-                                    tint = Color(0xFF34D399),
+                                    tint = MonoWhite,
                                     modifier = Modifier.size(18.dp)
                                 )
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text(
                                         text = "Tujuan ${liveResolution.platform.displayName} Resmi:",
-                                        color = Color(0xFF6EE7B7),
+                                        color = MonoSilver,
                                         fontSize = 11.sp,
                                         fontWeight = FontWeight.Bold
                                     )
                                     Text(
                                         text = liveResolution.officialUrl,
-                                        color = Color.White,
+                                        color = MonoWhite,
                                         fontSize = 12.sp,
                                         maxLines = 2,
                                         overflow = TextOverflow.Ellipsis
@@ -372,14 +383,15 @@ fun StudioSocialSettingsDialog(
                             Box(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .background(CrimsonHeart.copy(alpha = 0.14f), RoundedCornerShape(12.dp))
-                                    .border(1.dp, CrimsonHeart.copy(alpha = 0.5f), RoundedCornerShape(12.dp))
+                                    .background(MonoSurfaceElevated, RoundedCornerShape(12.dp))
+                                    .border(1.dp, MonoWhite, RoundedCornerShape(12.dp))
                                     .padding(10.dp)
                             ) {
                                 Text(
                                     text = liveResolution.message,
-                                    color = Color(0xFFFCA5A5),
-                                    fontSize = 11.sp
+                                    color = MonoWhite,
+                                    fontSize = 11.sp,
+                                    fontWeight = FontWeight.Medium
                                 )
                             }
                         }
@@ -393,12 +405,12 @@ fun StudioSocialSettingsDialog(
                             draftNames[selectedPlatform] = next
                         },
                         label = { Text("Nama Tampilan ${selectedPlatform.displayName}") },
-                        placeholder = { Text("Contoh: PVS Studio Foto", color = Color(0xFF6B7280)) },
+                        placeholder = { Text("Contoh: PVS Studio Foto", color = MonoSubtle) },
                         leadingIcon = {
                             Icon(
                                 imageVector = Icons.Default.Badge,
                                 contentDescription = null,
-                                tint = StudioGold,
+                                tint = MonoSilver,
                                 modifier = Modifier.size(18.dp)
                             )
                         },
@@ -438,13 +450,13 @@ fun StudioSocialSettingsDialog(
                                     Icon(
                                         imageVector = Icons.Default.Delete,
                                         contentDescription = "Hapus ${selectedPlatform.displayName}",
-                                        tint = Color(0xFFFCA5A5),
+                                        tint = MonoSilver,
                                         modifier = Modifier.size(16.dp)
                                     )
                                     Spacer(modifier = Modifier.width(4.dp))
                                     Text(
                                         text = "Hapus ${selectedPlatform.displayName}",
-                                        color = Color(0xFFFCA5A5),
+                                        color = MonoSilver,
                                         fontSize = 12.sp,
                                         fontWeight = FontWeight.SemiBold
                                     )
@@ -463,9 +475,9 @@ fun StudioSocialSettingsDialog(
                                 ) {
                                     Text(
                                         text = "Matikan Semua",
-                                        color = CrimsonHeart,
+                                        color = MonoWhite,
                                         fontSize = 12.sp,
-                                        fontWeight = FontWeight.SemiBold
+                                        fontWeight = FontWeight.Bold
                                     )
                                 }
                             }
@@ -475,7 +487,7 @@ fun StudioSocialSettingsDialog(
 
                 HorizontalDivider(
                     modifier = Modifier.padding(top = 10.dp, bottom = 12.dp),
-                    color = Color(0xFF2C3240)
+                    color = MonoBorder
                 )
 
                 Row(
@@ -484,12 +496,13 @@ fun StudioSocialSettingsDialog(
                 ) {
                     OutlinedButton(
                         onClick = onDismiss,
+                        border = BorderStroke(1.dp, MonoBorderStrong),
                         shape = RoundedCornerShape(12.dp),
                         modifier = Modifier
                             .weight(1f)
                             .height(48.dp)
                     ) {
-                        Text("Batal", color = Color(0xFF9CA3AF), fontWeight = FontWeight.SemiBold)
+                        Text("Batal", color = MonoMuted, fontWeight = FontWeight.SemiBold)
                     }
                     Button(
                         onClick = {
@@ -516,14 +529,17 @@ fun StudioSocialSettingsDialog(
                             }
                             onSaveAccounts(vendorName, resolvedMap, selectedPlatform)
                         },
-                        colors = ButtonDefaults.buttonColors(containerColor = StudioGold),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = MonoWhite,
+                            contentColor = MonoOnWhite
+                        ),
                         shape = RoundedCornerShape(12.dp),
                         modifier = Modifier
                             .weight(1f)
                             .height(48.dp)
                             .testTag("save_social_settings_btn")
                     ) {
-                        Text("Simpan", color = Color(0xFF121316), fontWeight = FontWeight.Bold)
+                        Text("Simpan", color = MonoOnWhite, fontWeight = FontWeight.Bold)
                     }
                 }
             }

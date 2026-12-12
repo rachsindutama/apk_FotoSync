@@ -275,7 +275,7 @@ fun QrCodeView(
     content: String,
     modifier: Modifier = Modifier,
     size: Dp = 200.dp,
-    moduleColor: Color = Color(0xFF121316),
+    moduleColor: Color = Color(0xFF09090B),
     backgroundColor: Color = Color.White
 ) {
     val matrix = remember(content) {
@@ -290,7 +290,7 @@ fun QrCodeView(
         modifier = modifier
             .size(size)
             .background(backgroundColor, RoundedCornerShape(16.dp))
-            .border(2.dp, Color(0xFF2C3240), RoundedCornerShape(16.dp))
+            .border(2.dp, Color(0xFF2A2A30), RoundedCornerShape(16.dp))
             .padding(12.dp),
         contentAlignment = Alignment.Center
     ) {

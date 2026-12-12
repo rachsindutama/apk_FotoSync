@@ -1,8 +1,8 @@
 package com.example.ui.components
 
-import android.content.Context
 import android.os.Environment
 import android.widget.Toast
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -23,7 +23,6 @@ import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FolderZip
-import androidx.compose.material.icons.filled.PhotoLibrary
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -51,9 +50,15 @@ import androidx.compose.ui.unit.sp
 import com.example.data.model.GuestSummary
 import com.example.data.model.PhotoItemEntity
 import com.example.data.model.PhotoSessionEntity
-import com.example.ui.theme.CobaltBlue
-import com.example.ui.theme.CrimsonHeart
-import com.example.ui.theme.StudioGold
+import com.example.ui.theme.MonoBorder
+import com.example.ui.theme.MonoBorderStrong
+import com.example.ui.theme.MonoMuted
+import com.example.ui.theme.MonoObsidian
+import com.example.ui.theme.MonoOnWhite
+import com.example.ui.theme.MonoSilver
+import com.example.ui.theme.MonoSurface
+import com.example.ui.theme.MonoSurfaceElevated
+import com.example.ui.theme.MonoWhite
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.io.File
@@ -73,7 +78,7 @@ fun DownloadExportDialog(
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
 
-    var exportOption by remember { mutableStateOf(0) } // 0: Liked Only ZIP, 1: All Photos ZIP, 2: Save to Device Gallery
+    var exportOption by remember { mutableStateOf(0) } // 0: Liked Only ZIP, 1: All Photos ZIP
     var isDownloading by remember { mutableStateOf(false) }
     var downloadProgress by remember { mutableStateOf(0f) }
     var downloadSuccess by remember { mutableStateOf(false) }
@@ -92,7 +97,7 @@ fun DownloadExportDialog(
         onDismissRequest = {
             if (!isDownloading) onDismiss()
         },
-        containerColor = Color(0xFF181A20),
+        containerColor = MonoSurface,
         shape = RoundedCornerShape(24.dp),
         title = {
             Row(
@@ -102,25 +107,26 @@ fun DownloadExportDialog(
                 Box(
                     modifier = Modifier
                         .size(40.dp)
-                        .background(CobaltBlue.copy(alpha = 0.2f), CircleShape),
+                        .background(MonoSurfaceElevated, CircleShape)
+                        .border(1.dp, MonoBorderStrong, CircleShape),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
                         imageVector = Icons.Default.Download,
                         contentDescription = null,
-                        tint = CobaltBlue
+                        tint = MonoWhite
                     )
                 }
                 Column {
                     Text(
                         text = "Unduh File Foto",
-                        color = Color.White,
+                        color = MonoWhite,
                         fontSize = 18.sp,
                         fontWeight = FontWeight.Bold
                     )
                     Text(
                         text = "Ekspor ke Penyimpanan Lokal HP",
-                        color = Color(0xFF9CA3AF),
+                        color = MonoMuted,
                         fontSize = 12.sp
                     )
                 }
@@ -132,7 +138,7 @@ fun DownloadExportDialog(
                 verticalArrangement = Arrangement.spacedBy(14.dp)
             ) {
                 if (downloadSuccess) {
-                    // Success View
+                    // Success View (Inverted White Circle + Black Check)
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -143,25 +149,25 @@ fun DownloadExportDialog(
                         Box(
                             modifier = Modifier
                                 .size(54.dp)
-                                .background(Color(0xFF065F46), CircleShape),
+                                .background(MonoWhite, CircleShape),
                             contentAlignment = Alignment.Center
                         ) {
                             Icon(
                                 imageVector = Icons.Default.CheckCircle,
                                 contentDescription = null,
-                                tint = Color(0xFF34D399),
+                                tint = MonoOnWhite,
                                 modifier = Modifier.size(32.dp)
                             )
                         }
                         Text(
                             text = "File Berhasil Diunduh!",
-                            color = Color.White,
+                            color = MonoWhite,
                             fontSize = 16.sp,
                             fontWeight = FontWeight.Bold
                         )
                         Text(
                             text = "Tersimpan di: Download/FotoSync_Studio/$downloadedFileName",
-                            color = Color(0xFF9CA3AF),
+                            color = MonoMuted,
                             fontSize = 12.sp,
                             textAlign = androidx.compose.ui.text.style.TextAlign.Center
                         )
@@ -177,7 +183,7 @@ fun DownloadExportDialog(
                     ) {
                         Text(
                             text = "Membuat Paket File & Mengunduh...",
-                            color = Color.White,
+                            color = MonoWhite,
                             fontSize = 14.sp,
                             fontWeight = FontWeight.SemiBold
                         )
@@ -187,12 +193,12 @@ fun DownloadExportDialog(
                                 .fillMaxWidth()
                                 .height(8.dp)
                                 .clip(CircleShape),
-                            color = CobaltBlue,
-                            trackColor = Color(0xFF2C3240)
+                            color = MonoWhite,
+                            trackColor = MonoBorder
                         )
                         Text(
                             text = "${(downloadProgress * 100).toInt()}% selesai ($targetCount file)",
-                            color = StudioGold,
+                            color = MonoSilver,
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Bold
                         )
@@ -201,7 +207,7 @@ fun DownloadExportDialog(
                     // Option Selection
                     Text(
                         text = "Pilih Format Unduhan:",
-                        color = Color(0xFF9CA3AF),
+                        color = MonoMuted,
                         fontSize = 13.sp,
                         fontWeight = FontWeight.SemiBold
                     )
@@ -211,8 +217,12 @@ fun DownloadExportDialog(
                         modifier = Modifier
                             .fillMaxWidth()
                             .clip(RoundedCornerShape(12.dp))
-                            .background(if (exportOption == 0) Color(0xFF222630) else Color.Transparent)
-                            .border(1.dp, if (exportOption == 0) CrimsonHeart else Color(0xFF2C3240), RoundedCornerShape(12.dp))
+                            .background(if (exportOption == 0) MonoSurfaceElevated else Color.Transparent)
+                            .border(
+                                if (exportOption == 0) 1.5.dp else 1.dp,
+                                if (exportOption == 0) MonoWhite else MonoBorder,
+                                RoundedCornerShape(12.dp)
+                            )
                             .clickable { exportOption = 0 }
                             .padding(10.dp),
                         verticalAlignment = Alignment.CenterVertically
@@ -220,14 +230,17 @@ fun DownloadExportDialog(
                         RadioButton(
                             selected = exportOption == 0,
                             onClick = { exportOption = 0 },
-                            colors = RadioButtonDefaults.colors(selectedColor = CrimsonHeart)
+                            colors = RadioButtonDefaults.colors(
+                                selectedColor = MonoWhite,
+                                unselectedColor = MonoMuted
+                            )
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Column {
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Text(
                                     text = if (selectedGuest != null) "ZIP Favorit ${selectedGuest.clientIp}" else "Paket ZIP Foto Favorit Guest",
-                                    color = Color.White,
+                                    color = MonoWhite,
                                     fontSize = 14.sp,
                                     fontWeight = FontWeight.Bold
                                 )
@@ -235,7 +248,7 @@ fun DownloadExportDialog(
                                 Icon(
                                     imageVector = Icons.Default.Favorite,
                                     contentDescription = null,
-                                    tint = CrimsonHeart,
+                                    tint = MonoWhite,
                                     modifier = Modifier.size(14.dp)
                                 )
                             }
@@ -245,7 +258,7 @@ fun DownloadExportDialog(
                                 } else {
                                     "$likedCount foto yang disukai tamu • Format .ZIP"
                                 },
-                                color = Color(0xFF9CA3AF),
+                                color = MonoMuted,
                                 fontSize = 11.sp
                             )
                         }
@@ -256,8 +269,12 @@ fun DownloadExportDialog(
                         modifier = Modifier
                             .fillMaxWidth()
                             .clip(RoundedCornerShape(12.dp))
-                            .background(if (exportOption == 1) Color(0xFF222630) else Color.Transparent)
-                            .border(1.dp, if (exportOption == 1) StudioGold else Color(0xFF2C3240), RoundedCornerShape(12.dp))
+                            .background(if (exportOption == 1) MonoSurfaceElevated else Color.Transparent)
+                            .border(
+                                if (exportOption == 1) 1.5.dp else 1.dp,
+                                if (exportOption == 1) MonoWhite else MonoBorder,
+                                RoundedCornerShape(12.dp)
+                            )
                             .clickable { exportOption = 1 }
                             .padding(10.dp),
                         verticalAlignment = Alignment.CenterVertically
@@ -265,14 +282,17 @@ fun DownloadExportDialog(
                         RadioButton(
                             selected = exportOption == 1,
                             onClick = { exportOption = 1 },
-                            colors = RadioButtonDefaults.colors(selectedColor = StudioGold)
+                            colors = RadioButtonDefaults.colors(
+                                selectedColor = MonoWhite,
+                                unselectedColor = MonoMuted
+                            )
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Column {
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Text(
                                     text = "Paket ZIP Semua Foto Sesi",
-                                    color = Color.White,
+                                    color = MonoWhite,
                                     fontSize = 14.sp,
                                     fontWeight = FontWeight.Bold
                                 )
@@ -280,13 +300,13 @@ fun DownloadExportDialog(
                                 Icon(
                                     imageVector = Icons.Default.FolderZip,
                                     contentDescription = null,
-                                    tint = StudioGold,
+                                    tint = MonoSilver,
                                     modifier = Modifier.size(14.dp)
                                 )
                             }
                             Text(
                                 text = "$totalCount foto lengkap dalam sesi • Format .ZIP",
-                                color = Color(0xFF9CA3AF),
+                                color = MonoMuted,
                                 fontSize = 11.sp
                             )
                         }
@@ -296,12 +316,13 @@ fun DownloadExportDialog(
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .background(Color(0xFF14161C), RoundedCornerShape(10.dp))
+                            .background(MonoObsidian, RoundedCornerShape(10.dp))
+                            .border(1.dp, MonoBorder, RoundedCornerShape(10.dp))
                             .padding(10.dp)
                     ) {
                         Text(
                             text = "File akan disimpan langsung ke direktori Download perangkat Anda dan dapat dibuka melalui File Manager.",
-                            color = Color(0xFF9CA3AF),
+                            color = MonoMuted,
                             fontSize = 11.sp,
                             lineHeight = 15.sp
                         )
@@ -321,7 +342,6 @@ fun DownloadExportDialog(
                             }
                             val safePhotos = if (targetPhotos.isEmpty()) allPhotos else targetPhotos
 
-                            // Write real ZIP archive to Download directory
                             val downloadDir = File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "FotoSync_Studio")
                             if (!downloadDir.exists()) downloadDir.mkdirs()
 
@@ -339,7 +359,7 @@ fun DownloadExportDialog(
                                 val entry = ZipEntry(photo.fileName)
                                 zos.putNextEntry(entry)
                                 val sourceInput = if (photo.localUri.startsWith("content://")) {
-                                    try { context.contentResolver.openInputStream(android.net.Uri.parse(photo.localUri)) } catch(e:Exception){null}
+                                    try { context.contentResolver.openInputStream(android.net.Uri.parse(photo.localUri)) } catch (e: Exception) { null }
                                 } else {
                                     val f = File(photo.localUri)
                                     if (f.exists() && f.isFile) f.inputStream() else null
@@ -352,14 +372,14 @@ fun DownloadExportDialog(
                                 } else {
                                     val bitmap = android.graphics.Bitmap.createBitmap(1200, 800, android.graphics.Bitmap.Config.ARGB_8888)
                                     val canvas = android.graphics.Canvas(bitmap)
-                                    canvas.drawColor(android.graphics.Color.rgb(18, 20, 26))
+                                    canvas.drawColor(android.graphics.Color.rgb(12, 12, 15))
                                     val paint = android.graphics.Paint().apply {
-                                        color = android.graphics.Color.rgb(245, 166, 35)
+                                        color = android.graphics.Color.rgb(255, 255, 255)
                                         textSize = 36f
                                         textAlign = android.graphics.Paint.Align.CENTER
                                         isAntiAlias = true
                                     }
-                                    canvas.drawText("FotoSync Studio - ${photo.fileName}", 600f, 400f, paint)
+                                    canvas.drawText("FotoSYNC Studio - ${photo.fileName}", 600f, 400f, paint)
                                     bitmap.compress(android.graphics.Bitmap.CompressFormat.JPEG, 90, zos)
                                     bitmap.recycle()
                                 }
@@ -377,30 +397,36 @@ fun DownloadExportDialog(
                         }
                     },
                     enabled = !isDownloading,
-                    colors = ButtonDefaults.buttonColors(containerColor = CobaltBlue),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = MonoWhite,
+                        contentColor = MonoOnWhite
+                    ),
                     shape = RoundedCornerShape(12.dp),
                     modifier = Modifier.testTag("start_download_btn")
                 ) {
                     Icon(
                         imageVector = Icons.Default.Download,
                         contentDescription = null,
-                        tint = Color.White,
+                        tint = MonoOnWhite,
                         modifier = Modifier.size(18.dp)
                     )
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
                         text = "Unduh Sekarang ($targetCount Foto)",
-                        color = Color.White,
+                        color = MonoOnWhite,
                         fontWeight = FontWeight.Bold
                     )
                 }
             } else {
                 Button(
                     onClick = onDismiss,
-                    colors = ButtonDefaults.buttonColors(containerColor = StudioGold),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = MonoWhite,
+                        contentColor = MonoOnWhite
+                    ),
                     shape = RoundedCornerShape(12.dp)
                 ) {
-                    Text("Tutup", color = Color(0xFF121316), fontWeight = FontWeight.Bold)
+                    Text("Tutup", color = MonoOnWhite, fontWeight = FontWeight.Bold)
                 }
             }
         },
@@ -408,9 +434,10 @@ fun DownloadExportDialog(
             if (!isDownloading && !downloadSuccess) {
                 OutlinedButton(
                     onClick = onDismiss,
+                    border = BorderStroke(1.dp, MonoBorderStrong),
                     shape = RoundedCornerShape(12.dp)
                 ) {
-                    Text("Batal", color = Color(0xFF9CA3AF))
+                    Text("Batal", color = MonoMuted)
                 }
             }
         }

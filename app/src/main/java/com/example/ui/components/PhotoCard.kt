@@ -31,7 +31,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
@@ -43,8 +42,13 @@ import coil.compose.AsyncImage
 import coil.request.ImageRequest
 import coil.size.Precision
 import com.example.data.model.PhotoItemEntity
-import com.example.ui.theme.CrimsonHeart
-import com.example.ui.theme.StudioGold
+import com.example.ui.theme.MonoBorder
+import com.example.ui.theme.MonoMuted
+import com.example.ui.theme.MonoObsidian
+import com.example.ui.theme.MonoOnWhite
+import com.example.ui.theme.MonoSubtle
+import com.example.ui.theme.MonoSurface
+import com.example.ui.theme.MonoWhite
 import java.io.File
 
 @Composable
@@ -56,7 +60,7 @@ fun PhotoCard(
 ) {
     val context = LocalContext.current
     val borderColor by animateColorAsState(
-        targetValue = if (photo.isClientLiked) CrimsonHeart.copy(alpha = 0.75f) else Color(0xFF222632),
+        targetValue = if (photo.isClientLiked) MonoWhite else MonoBorder,
         label = "borderColor"
     )
 
@@ -88,7 +92,7 @@ fun PhotoCard(
             .border(1.5.dp, borderColor, RoundedCornerShape(18.dp))
             .clickable(onClick = onClick)
             .testTag("photo_card_${photo.id}"),
-        colors = CardDefaults.cardColors(containerColor = Color(0xFF161922)),
+        colors = CardDefaults.cardColors(containerColor = MonoSurface),
         elevation = CardDefaults.cardElevation(defaultElevation = 3.dp),
         shape = RoundedCornerShape(18.dp)
     ) {
@@ -98,7 +102,7 @@ fun PhotoCard(
                 modifier = Modifier
                     .fillMaxWidth()
                     .aspectRatio(4f / 3f)
-                    .background(Color(0xFF0D0E13)),
+                    .background(MonoObsidian),
                 contentAlignment = Alignment.Center
             ) {
                 if (imageRequest != null) {
@@ -116,20 +120,21 @@ fun PhotoCard(
                         Icon(
                             imageVector = Icons.Default.Photo,
                             contentDescription = null,
-                            tint = StudioGold.copy(alpha = 0.5f),
+                            tint = MonoSubtle,
                             modifier = Modifier.size(38.dp)
                         )
                     }
                 }
 
-                // Passive read-only badge indicating guest favorite(s) on the web portal
+                // Passive read-only badge indicating guest favorite(s) in crisp high-contrast monochrome
                 if (photo.isClientLiked) {
                     val badgeText = if (guestLikeCount > 1) "$guestLikeCount Guest" else "Guest"
                     Row(
                         modifier = Modifier
                             .align(Alignment.TopEnd)
                             .padding(10.dp)
-                            .background(CrimsonHeart.copy(alpha = 0.9f), RoundedCornerShape(10.dp))
+                            .background(MonoWhite, RoundedCornerShape(10.dp))
+                            .border(1.dp, MonoObsidian.copy(alpha = 0.25f), RoundedCornerShape(10.dp))
                             .padding(horizontal = 8.dp, vertical = 4.dp)
                             .testTag("guest_liked_badge_${photo.id}"),
                         verticalAlignment = Alignment.CenterVertically
@@ -137,13 +142,13 @@ fun PhotoCard(
                         Icon(
                             imageVector = Icons.Default.Favorite,
                             contentDescription = "Disukai Guest",
-                            tint = Color.White,
+                            tint = MonoOnWhite,
                             modifier = Modifier.size(12.dp)
                         )
                         Spacer(modifier = Modifier.width(4.dp))
                         Text(
                             text = badgeText,
-                            color = Color.White,
+                            color = MonoOnWhite,
                             fontSize = 10.sp,
                             fontWeight = FontWeight.Bold
                         )
@@ -160,7 +165,7 @@ fun PhotoCard(
                 Text(
                     text = photo.fileName,
                     style = MaterialTheme.typography.bodyMedium,
-                    color = Color.White,
+                    color = MonoWhite,
                     fontWeight = FontWeight.SemiBold,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
@@ -171,7 +176,7 @@ fun PhotoCard(
                 Text(
                     text = metaText,
                     style = MaterialTheme.typography.bodySmall,
-                    color = Color(0xFF8C93A3),
+                    color = MonoMuted,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )

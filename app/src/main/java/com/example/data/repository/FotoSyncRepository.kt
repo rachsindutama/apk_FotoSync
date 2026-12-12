@@ -223,42 +223,37 @@ class FotoSyncRepository(
         val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(bitmap)
 
-        // Palette variations based on category
-        val bgDark = when (category.lowercase()) {
-            "wedding" -> AndroidColor.rgb(18, 20, 26)
-            "graduation" -> AndroidColor.rgb(16, 24, 32)
-            "portrait" -> AndroidColor.rgb(24, 20, 20)
-            else -> AndroidColor.rgb(18, 20, 24)
-        }
+        // Pure Monochrome Obsidian studio backdrop
+        val bgDark = AndroidColor.rgb(12, 12, 15)
         canvas.drawColor(bgDark)
 
         val paint = Paint().apply { isAntiAlias = true }
 
         // Photography Framing Borders
-        paint.color = AndroidColor.rgb(40, 45, 58)
+        paint.color = AndroidColor.rgb(42, 42, 48)
         paint.style = Paint.Style.STROKE
         paint.strokeWidth = 3f
         canvas.drawRoundRect(RectF(40f, 40f, (width - 40).toFloat(), (height - 40).toFloat()), 24f, 24f, paint)
 
-        // Aperture Iris graphic
+        // Aperture Iris graphic (Pure Monochrome White)
         paint.style = Paint.Style.STROKE
         paint.strokeWidth = 2f
-        paint.color = AndroidColor.argb(100, 245, 166, 35)
+        paint.color = AndroidColor.argb(90, 255, 255, 255)
         canvas.drawCircle((width / 2).toFloat(), (height / 2 - 40).toFloat(), 140f, paint)
         canvas.drawCircle((width / 2).toFloat(), (height / 2 - 40).toFloat(), 80f, paint)
 
         // Title and Metadata
         paint.style = Paint.Style.FILL
-        paint.color = AndroidColor.rgb(245, 166, 35)
+        paint.color = AndroidColor.rgb(255, 255, 255)
         paint.textSize = 34f
         paint.textAlign = Paint.Align.CENTER
-        canvas.drawText("FotoSync Studio", (width / 2).toFloat(), (height / 2 - 50).toFloat(), paint)
+        canvas.drawText("FotoSYNC Studio", (width / 2).toFloat(), (height / 2 - 50).toFloat(), paint)
 
-        paint.color = AndroidColor.rgb(240, 242, 245)
+        paint.color = AndroidColor.rgb(228, 228, 231)
         paint.textSize = 28f
         canvas.drawText("$fileName • $category", (width / 2).toFloat(), (height / 2 + 10).toFloat(), paint)
 
-        paint.color = AndroidColor.rgb(156, 163, 175)
+        paint.color = AndroidColor.rgb(154, 154, 162)
         paint.textSize = 20f
         val focalLength = 35 + (index * 15) % 150
         val shutter = "1/${250 + (index * 50) % 1000}s"

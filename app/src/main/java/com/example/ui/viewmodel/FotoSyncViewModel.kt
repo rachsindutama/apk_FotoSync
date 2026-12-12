@@ -1498,14 +1498,14 @@ class FotoSyncViewModel(application: Application) : AndroidViewModel(application
                                 } else {
                                     val bitmap = Bitmap.createBitmap(1600, 1000, Bitmap.Config.ARGB_8888)
                                     val canvas = Canvas(bitmap)
-                                    canvas.drawColor(android.graphics.Color.rgb(18, 20, 26))
+                                    canvas.drawColor(android.graphics.Color.rgb(12, 12, 15))
                                     val paint = Paint().apply {
-                                        color = android.graphics.Color.rgb(245, 166, 35)
+                                        color = android.graphics.Color.rgb(255, 255, 255)
                                         textSize = 44f
                                         textAlign = Paint.Align.CENTER
                                         isAntiAlias = true
                                     }
-                                    canvas.drawText("FotoSync Studio - ${photo.fileName}", 800f, 500f, paint)
+                                    canvas.drawText("FotoSYNC Studio - ${photo.fileName}", 800f, 500f, paint)
                                     bitmap.compress(Bitmap.CompressFormat.JPEG, 92, out)
                                     bitmap.recycle()
                                 }
@@ -1531,14 +1531,14 @@ class FotoSyncViewModel(application: Application) : AndroidViewModel(application
             } else {
                 val bitmap = Bitmap.createBitmap(1600, 1000, Bitmap.Config.ARGB_8888)
                 val canvas = Canvas(bitmap)
-                canvas.drawColor(android.graphics.Color.rgb(18, 20, 26))
+                canvas.drawColor(android.graphics.Color.rgb(12, 12, 15))
                 val paint = Paint().apply {
-                    color = android.graphics.Color.rgb(245, 166, 35)
+                    color = android.graphics.Color.rgb(255, 255, 255)
                     textSize = 44f
                     textAlign = Paint.Align.CENTER
                     isAntiAlias = true
                 }
-                canvas.drawText("FotoSync Studio - ${photo.fileName}", 800f, 500f, paint)
+                canvas.drawText("FotoSYNC Studio - ${photo.fileName}", 800f, 500f, paint)
                 FileOutputStream(destFile).use { out ->
                     bitmap.compress(Bitmap.CompressFormat.JPEG, 92, out)
                 }
@@ -1584,14 +1584,14 @@ class FotoSyncViewModel(application: Application) : AndroidViewModel(application
                 } else {
                     val bitmap = Bitmap.createBitmap(1200, 800, Bitmap.Config.ARGB_8888)
                     val canvas = Canvas(bitmap)
-                    canvas.drawColor(android.graphics.Color.rgb(18, 20, 26))
+                    canvas.drawColor(android.graphics.Color.rgb(12, 12, 15))
                     val paint = Paint().apply {
-                        color = android.graphics.Color.rgb(245, 166, 35)
+                        color = android.graphics.Color.rgb(255, 255, 255)
                         textSize = 36f
                         textAlign = Paint.Align.CENTER
                         isAntiAlias = true
                     }
-                    canvas.drawText("FotoSync Studio - ${photo.fileName}", 600f, 400f, paint)
+                    canvas.drawText("FotoSYNC Studio - ${photo.fileName}", 600f, 400f, paint)
                     bitmap.compress(Bitmap.CompressFormat.JPEG, 90, zos)
                     bitmap.recycle()
                 }

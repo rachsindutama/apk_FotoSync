@@ -18,7 +18,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CalendarToday
 import androidx.compose.material.icons.filled.DeleteOutline
-import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Folder
 import androidx.compose.material.icons.filled.FolderOpen
 import androidx.compose.material.icons.filled.QrCode
@@ -31,15 +30,21 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.data.model.PhotoSessionEntity
-import com.example.ui.theme.CobaltBlue
-import com.example.ui.theme.CrimsonHeart
-import com.example.ui.theme.StudioGold
+import com.example.ui.theme.MonoBorder
+import com.example.ui.theme.MonoBorderStrong
+import com.example.ui.theme.MonoMuted
+import com.example.ui.theme.MonoOnWhite
+import com.example.ui.theme.MonoSilver
+import com.example.ui.theme.MonoSubtle
+import com.example.ui.theme.MonoSurface
+import com.example.ui.theme.MonoSurfaceElevated
+import com.example.ui.theme.MonoSurfaceHigh
+import com.example.ui.theme.MonoWhite
 
 @Composable
 fun SessionCard(
@@ -58,14 +63,14 @@ fun SessionCard(
             .fillMaxWidth()
             .clip(RoundedCornerShape(16.dp))
             .border(
-                width = if (isSelected) 2.dp else 1.dp,
-                color = if (isSelected) StudioGold else Color(0xFF2C3240),
+                width = if (isSelected) 1.5.dp else 1.dp,
+                color = if (isSelected) MonoWhite else MonoBorder,
                 shape = RoundedCornerShape(16.dp)
             )
             .clickable(onClick = onSelect)
             .testTag("session_card_${session.id}"),
         colors = CardDefaults.cardColors(
-            containerColor = if (isSelected) Color(0xFF1E222B) else Color(0xFF181A20)
+            containerColor = if (isSelected) MonoSurfaceElevated else MonoSurface
         ),
         shape = RoundedCornerShape(16.dp)
     ) {
@@ -80,12 +85,17 @@ fun SessionCard(
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier.weight(1f)
             ) {
-                // Folder Icon Box
+                // Folder Icon Box (Inverted White when selected)
                 Box(
                     modifier = Modifier
                         .size(44.dp)
                         .background(
-                            if (isSelected) StudioGold.copy(alpha = 0.2f) else Color(0xFF222630),
+                            if (isSelected) MonoWhite else MonoSurfaceHigh,
+                            CircleShape
+                        )
+                        .border(
+                            1.dp,
+                            if (isSelected) MonoWhite else MonoBorder,
                             CircleShape
                         ),
                     contentAlignment = Alignment.Center
@@ -93,8 +103,8 @@ fun SessionCard(
                     Icon(
                         imageVector = if (isSelected) Icons.Default.FolderOpen else Icons.Default.Folder,
                         contentDescription = null,
-                        tint = if (isSelected) StudioGold else CobaltBlue,
-                        modifier = Modifier.size(24.dp)
+                        tint = if (isSelected) MonoOnWhite else MonoSilver,
+                        modifier = Modifier.size(22.dp)
                     )
                 }
 
@@ -104,19 +114,20 @@ fun SessionCard(
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(
                             text = session.clientName,
-                            color = Color.White,
+                            color = MonoWhite,
                             fontSize = 15.sp,
                             fontWeight = FontWeight.Bold
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Box(
                             modifier = Modifier
-                                .background(Color(0xFF2A2E39), RoundedCornerShape(8.dp))
+                                .background(MonoSurfaceHigh, RoundedCornerShape(8.dp))
+                                .border(0.75.dp, MonoBorderStrong, RoundedCornerShape(8.dp))
                                 .padding(horizontal = 6.dp, vertical = 2.dp)
                         ) {
                             Text(
                                 text = session.category,
-                                color = StudioGold,
+                                color = MonoSilver,
                                 fontSize = 10.sp,
                                 fontWeight = FontWeight.SemiBold
                             )
@@ -125,7 +136,7 @@ fun SessionCard(
 
                     Text(
                         text = session.folderName,
-                        color = Color(0xFF9CA3AF),
+                        color = MonoMuted,
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Medium
                     )
@@ -137,28 +148,38 @@ fun SessionCard(
                         Icon(
                             imageVector = Icons.Default.CalendarToday,
                             contentDescription = null,
-                            tint = Color(0xFF6B7280),
+                            tint = MonoSubtle,
                             modifier = Modifier.size(12.dp)
                         )
                         Spacer(modifier = Modifier.width(4.dp))
                         Text(
                             text = session.sessionDate,
-                            color = Color(0xFF9CA3AF),
+                            color = MonoMuted,
                             fontSize = 11.sp
                         )
                     }
 
                     if (isServerRunning && !serverUrl.isNullOrEmpty()) {
                         Spacer(modifier = Modifier.height(4.dp))
-                        Text(
-                            text = "Server: $serverUrl",
-                            color = Color(0xFF34D399),
-                            fontSize = 10.sp,
-                            fontWeight = FontWeight.SemiBold,
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(5.dp),
                             modifier = Modifier
                                 .clickable(onClick = onOpenServerDialog)
                                 .testTag("session_server_url_${session.id}")
-                        )
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                    .size(6.dp)
+                                    .background(MonoWhite, CircleShape)
+                            )
+                            Text(
+                                text = "Live: $serverUrl",
+                                color = MonoWhite,
+                                fontSize = 10.sp,
+                                fontWeight = FontWeight.SemiBold
+                            )
+                        }
                     }
                 }
             }
@@ -167,17 +188,17 @@ fun SessionCard(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(4.dp)
             ) {
-                // Server / QR Toggle for this specific session
+                // Server / QR Toggle for this specific session (Inverted White when running)
                 IconButton(
                     onClick = onToggleServer,
                     modifier = Modifier
                         .background(
-                            if (isServerRunning) Color(0xFF064E3B) else Color(0xFF222630),
+                            if (isServerRunning) MonoWhite else MonoSurfaceHigh,
                             CircleShape
                         )
                         .border(
                             1.dp,
-                            if (isServerRunning) Color(0xFF10B981) else Color.Transparent,
+                            if (isServerRunning) MonoWhite else MonoBorderStrong,
                             CircleShape
                         )
                         .size(36.dp)
@@ -186,7 +207,7 @@ fun SessionCard(
                     Icon(
                         imageVector = Icons.Default.QrCode,
                         contentDescription = "Buka QR Klien Sesi Ini",
-                        tint = if (isServerRunning) Color(0xFF34D399) else StudioGold,
+                        tint = if (isServerRunning) MonoOnWhite else MonoWhite,
                         modifier = Modifier.size(18.dp)
                     )
                 }
@@ -198,7 +219,7 @@ fun SessionCard(
                     Icon(
                         imageVector = Icons.Default.DeleteOutline,
                         contentDescription = "Hapus Sesi",
-                        tint = Color(0xFF6B7280),
+                        tint = MonoMuted,
                         modifier = Modifier.size(20.dp)
                     )
                 }

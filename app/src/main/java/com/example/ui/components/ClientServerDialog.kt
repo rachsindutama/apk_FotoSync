@@ -4,6 +4,7 @@ import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.widget.Toast
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -45,7 +46,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
@@ -55,8 +55,16 @@ import androidx.compose.ui.unit.sp
 import com.example.data.model.GuestSummary
 import com.example.data.model.PhotoSessionEntity
 import com.example.data.model.StudioSocialProfile
-import com.example.ui.theme.CrimsonHeart
-import com.example.ui.theme.StudioGold
+import com.example.ui.theme.MonoBorder
+import com.example.ui.theme.MonoBorderStrong
+import com.example.ui.theme.MonoMuted
+import com.example.ui.theme.MonoObsidian
+import com.example.ui.theme.MonoOnWhite
+import com.example.ui.theme.MonoSilver
+import com.example.ui.theme.MonoSurface
+import com.example.ui.theme.MonoSurfaceElevated
+import com.example.ui.theme.MonoSurfaceHigh
+import com.example.ui.theme.MonoWhite
 
 @Composable
 fun ClientServerDialog(
@@ -75,7 +83,7 @@ fun ClientServerDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        containerColor = Color(0xFF181A20),
+        containerColor = MonoSurface,
         shape = RoundedCornerShape(24.dp),
         title = {
             Row(
@@ -85,25 +93,26 @@ fun ClientServerDialog(
                 Box(
                     modifier = Modifier
                         .size(40.dp)
-                        .background(StudioGold.copy(alpha = 0.15f), CircleShape),
+                        .background(MonoSurfaceElevated, CircleShape)
+                        .border(1.dp, MonoBorderStrong, CircleShape),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
                         imageVector = Icons.Default.QrCode2,
                         contentDescription = null,
-                        tint = StudioGold
+                        tint = MonoWhite
                     )
                 }
                 Column {
                     Text(
                         text = "Portal Klien (QR Code)",
-                        color = Color.White,
+                        color = MonoWhite,
                         fontSize = 18.sp,
                         fontWeight = FontWeight.Bold
                     )
                     Text(
                         text = "Akses Tautan Privat Lokal",
-                        color = Color(0xFF9CA3AF),
+                        color = MonoMuted,
                         fontSize = 12.sp
                     )
                 }
@@ -117,11 +126,16 @@ fun ClientServerDialog(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                // Status Pill
+                // Status Pill (Inverted White when Active, Dark Graphite when Off)
                 Row(
                     modifier = Modifier
                         .background(
-                            if (isServerRunning) Color(0xFF064E3B) else Color(0xFF374151),
+                            if (isServerRunning) MonoWhite else MonoSurfaceHigh,
+                            RoundedCornerShape(20.dp)
+                        )
+                        .border(
+                            1.dp,
+                            if (isServerRunning) MonoWhite else MonoBorderStrong,
                             RoundedCornerShape(20.dp)
                         )
                         .padding(horizontal = 12.dp, vertical = 6.dp),
@@ -132,13 +146,13 @@ fun ClientServerDialog(
                         modifier = Modifier
                             .size(8.dp)
                             .background(
-                                if (isServerRunning) Color(0xFF10B981) else Color(0xFF9CA3AF),
+                                if (isServerRunning) MonoOnWhite else MonoMuted,
                                 CircleShape
                             )
                     )
                     Text(
                         text = if (isServerRunning) "Web Server Aktif (Real-time)" else "Server Dimatikan",
-                        color = if (isServerRunning) Color(0xFF6EE7B7) else Color(0xFFD1D5DB),
+                        color = if (isServerRunning) MonoOnWhite else MonoSilver,
                         fontSize = 12.sp,
                         fontWeight = FontWeight.SemiBold
                     )
@@ -148,10 +162,10 @@ fun ClientServerDialog(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .background(Color(0xFF222630), RoundedCornerShape(12.dp))
+                        .background(MonoSurfaceElevated, RoundedCornerShape(12.dp))
                         .border(
                             1.dp,
-                            if (socialProfile.isConfigured) StudioGold.copy(alpha = 0.45f) else Color(0xFF2C3240),
+                            if (socialProfile.isConfigured) MonoWhite.copy(alpha = 0.45f) else MonoBorder,
                             RoundedCornerShape(12.dp)
                         )
                         .padding(horizontal = 12.dp, vertical = 10.dp),
@@ -165,7 +179,7 @@ fun ClientServerDialog(
                         Icon(
                             imageVector = Icons.Default.Public,
                             contentDescription = null,
-                            tint = if (socialProfile.isConfigured) StudioGold else Color(0xFF9CA3AF),
+                            tint = if (socialProfile.isConfigured) MonoWhite else MonoMuted,
                             modifier = Modifier.size(18.dp)
                         )
                         Spacer(modifier = Modifier.width(8.dp))
@@ -183,7 +197,7 @@ fun ClientServerDialog(
                                     else ->
                                         "Nama Vendor & Link Sosmed"
                                 },
-                                color = Color.White,
+                                color = MonoWhite,
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.Bold,
                                 maxLines = 1,
@@ -197,7 +211,7 @@ fun ClientServerDialog(
                                 } else {
                                     "Belum diatur (tamu langsung masuk galeri)"
                                 },
-                                color = if (socialProfile.hasAnyIdentityOrSocial) StudioGold else Color(0xFF9CA3AF),
+                                color = if (socialProfile.hasAnyIdentityOrSocial) MonoSilver else MonoMuted,
                                 fontSize = 11.sp,
                                 maxLines = 2,
                                 overflow = TextOverflow.Ellipsis
@@ -213,13 +227,13 @@ fun ClientServerDialog(
                         Icon(
                             imageVector = Icons.Default.Edit,
                             contentDescription = "Atur Sosmed Studio",
-                            tint = StudioGold,
+                            tint = MonoWhite,
                             modifier = Modifier.size(15.dp)
                         )
                         Spacer(modifier = Modifier.width(4.dp))
                         Text(
                             text = if (socialProfile.isConfigured) "Ubah" else "Atur",
-                            color = StudioGold,
+                            color = MonoWhite,
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Bold
                         )
@@ -237,8 +251,8 @@ fun ClientServerDialog(
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .background(Color(0xFF222630), RoundedCornerShape(12.dp))
-                            .border(1.dp, Color(0xFF2C3240), RoundedCornerShape(12.dp))
+                            .background(MonoSurfaceElevated, RoundedCornerShape(12.dp))
+                            .border(1.dp, MonoBorder, RoundedCornerShape(12.dp))
                             .padding(horizontal = 12.dp, vertical = 8.dp)
                     ) {
                         Row(
@@ -249,12 +263,12 @@ fun ClientServerDialog(
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
                                     text = "Tautan Langsung Klien:",
-                                    color = Color(0xFF9CA3AF),
+                                    color = MonoMuted,
                                     fontSize = 10.sp
                                 )
                                 Text(
                                     text = serverUrl,
-                                    color = StudioGold,
+                                    color = MonoWhite,
                                     fontSize = 13.sp,
                                     fontWeight = FontWeight.Bold
                                 )
@@ -271,7 +285,7 @@ fun ClientServerDialog(
                                 Icon(
                                     imageVector = if (copied) Icons.Default.Check else Icons.Default.ContentCopy,
                                     contentDescription = "Salin Tautan",
-                                    tint = if (copied) Color(0xFF10B981) else Color.White,
+                                    tint = MonoWhite,
                                     modifier = Modifier.size(20.dp)
                                 )
                             }
@@ -282,7 +296,8 @@ fun ClientServerDialog(
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .background(Color(0xFF1A1C24), RoundedCornerShape(12.dp))
+                            .background(MonoObsidian, RoundedCornerShape(12.dp))
+                            .border(1.dp, MonoBorder, RoundedCornerShape(12.dp))
                             .padding(12.dp)
                     ) {
                         Row(
@@ -292,12 +307,12 @@ fun ClientServerDialog(
                             Icon(
                                 imageVector = Icons.Default.Wifi,
                                 contentDescription = null,
-                                tint = Color(0xFF60A5FA),
+                                tint = MonoWhite,
                                 modifier = Modifier.size(18.dp)
                             )
                             Text(
                                 text = "Setiap perangkat/IP tamu memiliki daftar favorit terpisah agar tidak saling menimpa.",
-                                color = Color(0xFFD1D5DB),
+                                color = MonoSilver,
                                 fontSize = 11.sp,
                                 lineHeight = 16.sp
                             )
@@ -309,14 +324,14 @@ fun ClientServerDialog(
                         Column(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .background(Color(0xFF14161C), RoundedCornerShape(12.dp))
-                                .border(1.dp, Color(0xFF2C3240), RoundedCornerShape(12.dp))
+                                .background(MonoObsidian, RoundedCornerShape(12.dp))
+                                .border(1.dp, MonoBorder, RoundedCornerShape(12.dp))
                                 .padding(10.dp),
                             verticalArrangement = Arrangement.spacedBy(6.dp)
                         ) {
                             Text(
                                 text = "Tamu Terdeteksi (${connectedGuests.size} Perangkat/IP)",
-                                color = Color.White,
+                                color = MonoWhite,
                                 fontSize = 11.sp,
                                 fontWeight = FontWeight.Bold
                             )
@@ -333,13 +348,13 @@ fun ClientServerDialog(
                                         Icon(
                                             imageVector = Icons.Default.Smartphone,
                                             contentDescription = null,
-                                            tint = Color(0xFF34D399),
+                                            tint = MonoSilver,
                                             modifier = Modifier.size(14.dp)
                                         )
                                         Spacer(modifier = Modifier.width(6.dp))
                                         Text(
                                             text = "${guest.clientIp} • ${guest.deviceLabel}",
-                                            color = Color(0xFFD1D5DB),
+                                            color = MonoSilver,
                                             fontSize = 11.sp,
                                             maxLines = 1,
                                             overflow = TextOverflow.Ellipsis
@@ -348,7 +363,7 @@ fun ClientServerDialog(
                                     Spacer(modifier = Modifier.width(8.dp))
                                     Text(
                                         text = "${guest.likedCount} suka",
-                                        color = CrimsonHeart,
+                                        color = MonoWhite,
                                         fontSize = 11.sp,
                                         fontWeight = FontWeight.Bold
                                     )
@@ -359,7 +374,8 @@ fun ClientServerDialog(
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .background(CrimsonHeart.copy(alpha = 0.15f), RoundedCornerShape(10.dp))
+                                .background(MonoSurfaceHigh, RoundedCornerShape(10.dp))
+                                .border(1.dp, MonoBorderStrong, RoundedCornerShape(10.dp))
                                 .padding(10.dp),
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.Center
@@ -367,13 +383,13 @@ fun ClientServerDialog(
                             Icon(
                                 imageVector = Icons.Default.Favorite,
                                 contentDescription = null,
-                                tint = CrimsonHeart,
+                                tint = MonoWhite,
                                 modifier = Modifier.size(16.dp)
                             )
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(
                                 text = "$likesCount aktivitas favorit diterima dari tamu",
-                                color = CrimsonHeart,
+                                color = MonoWhite,
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.Bold
                             )
@@ -382,7 +398,7 @@ fun ClientServerDialog(
                 } else {
                     Text(
                         text = "Nyalakan server lokal untuk membagikan akses pemilihan foto ke tamu.",
-                        color = Color(0xFF9CA3AF),
+                        color = MonoMuted,
                         fontSize = 13.sp,
                         textAlign = androidx.compose.ui.text.style.TextAlign.Center
                     )
@@ -393,8 +409,10 @@ fun ClientServerDialog(
             Button(
                 onClick = onToggleServer,
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = if (isServerRunning) Color(0xFFDC2626) else StudioGold
+                    containerColor = if (isServerRunning) MonoSurfaceHigh else MonoWhite,
+                    contentColor = if (isServerRunning) MonoWhite else MonoOnWhite
                 ),
+                border = if (isServerRunning) BorderStroke(1.dp, MonoWhite) else null,
                 shape = RoundedCornerShape(12.dp),
                 modifier = Modifier
                     .heightIn(min = 48.dp)
@@ -403,13 +421,13 @@ fun ClientServerDialog(
                 Icon(
                     imageVector = Icons.Default.PowerSettingsNew,
                     contentDescription = null,
-                    tint = if (isServerRunning) Color.White else Color(0xFF121316),
+                    tint = if (isServerRunning) MonoWhite else MonoOnWhite,
                     modifier = Modifier.size(16.dp)
                 )
                 Spacer(modifier = Modifier.width(6.dp))
                 Text(
                     text = if (isServerRunning) "Matikan Server" else "Nyalakan Server",
-                    color = if (isServerRunning) Color.White else Color(0xFF121316),
+                    color = if (isServerRunning) MonoWhite else MonoOnWhite,
                     fontWeight = FontWeight.Bold
                 )
             }
@@ -417,10 +435,11 @@ fun ClientServerDialog(
         dismissButton = {
             OutlinedButton(
                 onClick = onDismiss,
+                border = BorderStroke(1.dp, MonoBorderStrong),
                 shape = RoundedCornerShape(12.dp),
                 modifier = Modifier.heightIn(min = 48.dp)
             ) {
-                Text("Tutup", color = Color(0xFF9CA3AF))
+                Text("Tutup", color = MonoMuted)
             }
         }
     )

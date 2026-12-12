@@ -52,7 +52,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
@@ -62,8 +61,16 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.documentfile.provider.DocumentFile
-import com.example.ui.theme.CobaltBlue
-import com.example.ui.theme.StudioGold
+import com.example.ui.theme.MonoBorder
+import com.example.ui.theme.MonoBorderStrong
+import com.example.ui.theme.MonoMuted
+import com.example.ui.theme.MonoOnWhite
+import com.example.ui.theme.MonoSilver
+import com.example.ui.theme.MonoSubtle
+import com.example.ui.theme.MonoSurface
+import com.example.ui.theme.MonoSurfaceElevated
+import com.example.ui.theme.MonoSurfaceHigh
+import com.example.ui.theme.MonoWhite
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -138,14 +145,15 @@ fun AddSessionDialog(
     val isFolderSelected = !selectedFolderUri.isNullOrEmpty() && selectedFolderName.isNotBlank()
 
     val fieldColors = OutlinedTextFieldDefaults.colors(
-        focusedBorderColor = StudioGold,
-        unfocusedBorderColor = Color(0xFF2C3240),
-        focusedLabelColor = StudioGold,
-        unfocusedLabelColor = Color(0xFF9CA3AF),
-        focusedTextColor = Color.White,
-        unfocusedTextColor = Color.White,
-        focusedTrailingIconColor = StudioGold,
-        unfocusedTrailingIconColor = Color(0xFF9CA3AF)
+        focusedBorderColor = MonoWhite,
+        unfocusedBorderColor = MonoBorder,
+        focusedLabelColor = MonoWhite,
+        unfocusedLabelColor = MonoMuted,
+        focusedTextColor = MonoWhite,
+        unfocusedTextColor = MonoWhite,
+        focusedTrailingIconColor = MonoWhite,
+        unfocusedTrailingIconColor = MonoMuted,
+        cursorColor = MonoWhite
     )
 
     Dialog(
@@ -158,8 +166,8 @@ fun AddSessionDialog(
                 .padding(horizontal = 20.dp, vertical = 24.dp)
                 .widthIn(max = 420.dp),
             shape = RoundedCornerShape(24.dp),
-            color = Color(0xFF181A20),
-            border = BorderStroke(1.dp, Color(0xFF2C3240)),
+            color = MonoSurface,
+            border = BorderStroke(1.dp, MonoBorder),
             tonalElevation = 8.dp
         ) {
             Column(
@@ -168,7 +176,7 @@ fun AddSessionDialog(
                     .padding(20.dp),
                 verticalArrangement = Arrangement.spacedBy(14.dp)
             ) {
-                // Clean, tightly spaced header row (icon aligned with 1-line title + compact subtitle)
+                // Header
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically,
@@ -177,13 +185,14 @@ fun AddSessionDialog(
                     Box(
                         modifier = Modifier
                             .size(42.dp)
-                            .background(StudioGold.copy(alpha = 0.15f), CircleShape),
+                            .background(MonoSurfaceElevated, CircleShape)
+                            .border(1.dp, MonoBorderStrong, CircleShape),
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(
                             imageVector = Icons.Default.FolderOpen,
                             contentDescription = null,
-                            tint = StudioGold,
+                            tint = MonoWhite,
                             modifier = Modifier.size(22.dp)
                         )
                     }
@@ -193,7 +202,7 @@ fun AddSessionDialog(
                     ) {
                         Text(
                             text = "Publish Folder Sesi",
-                            color = Color.White,
+                            color = MonoWhite,
                             fontSize = 18.sp,
                             lineHeight = 22.sp,
                             fontWeight = FontWeight.Bold,
@@ -202,7 +211,7 @@ fun AddSessionDialog(
                         )
                         Text(
                             text = "Pilih folder dari memori perangkat",
-                            color = Color(0xFF9CA3AF),
+                            color = MonoMuted,
                             fontSize = 12.sp,
                             lineHeight = 16.sp,
                             maxLines = 2,
@@ -211,7 +220,7 @@ fun AddSessionDialog(
                     }
                 }
 
-                HorizontalDivider(color = Color(0xFF252A36))
+                HorizontalDivider(color = MonoBorder)
 
                 // Scrollable Form Content
                 Column(
@@ -221,19 +230,16 @@ fun AddSessionDialog(
                         .verticalScroll(rememberScrollState()),
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    // Existing Memory Folder Picker Card (Mandatory)
+                    // Existing Memory Folder Picker Card (Pure Monochrome)
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
                             .heightIn(min = 56.dp)
                             .clip(RoundedCornerShape(14.dp))
-                            .background(
-                                if (isFolderSelected) Color(0xFF064E3B).copy(alpha = 0.35f)
-                                else Color(0xFF222630)
-                            )
+                            .background(if (isFolderSelected) MonoSurfaceHigh else MonoSurfaceElevated)
                             .border(
-                                width = 1.5.dp,
-                                color = if (isFolderSelected) Color(0xFF10B981) else StudioGold.copy(alpha = 0.7f),
+                                width = if (isFolderSelected) 1.5.dp else 1.dp,
+                                color = if (isFolderSelected) MonoWhite else MonoBorderStrong,
                                 shape = RoundedCornerShape(14.dp)
                             )
                             .clickable { folderPickerLauncher.launch(null) }
@@ -252,14 +258,14 @@ fun AddSessionDialog(
                                 Icon(
                                     imageVector = if (isFolderSelected) Icons.Default.CheckCircle else Icons.Default.FolderOpen,
                                     contentDescription = "Pilih Folder di Memori",
-                                    tint = if (isFolderSelected) Color(0xFF34D399) else StudioGold,
+                                    tint = MonoWhite,
                                     modifier = Modifier.size(22.dp)
                                 )
                                 Spacer(modifier = Modifier.width(10.dp))
                                 Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                                     Text(
                                         text = if (isFolderSelected) "Folder Sumber Terpilih" else "Pilih Folder di Memori Perangkat",
-                                        color = if (isFolderSelected) Color(0xFFA7F3D0) else Color.White,
+                                        color = MonoWhite,
                                         fontSize = 13.sp,
                                         lineHeight = 17.sp,
                                         fontWeight = FontWeight.SemiBold
@@ -270,7 +276,7 @@ fun AddSessionDialog(
                                         } else {
                                             "Tap untuk memilih folder foto (DCIM, Pictures, SD Card)"
                                         },
-                                        color = if (isFolderSelected) StudioGold else Color(0xFF9CA3AF),
+                                        color = if (isFolderSelected) MonoSilver else MonoMuted,
                                         fontSize = if (isFolderSelected) 13.sp else 11.sp,
                                         lineHeight = 15.sp,
                                         fontWeight = if (isFolderSelected) FontWeight.Bold else FontWeight.Normal,
@@ -287,7 +293,7 @@ fun AddSessionDialog(
                                 ) {
                                     Text(
                                         text = "Ganti",
-                                        color = CobaltBlue,
+                                        color = MonoWhite,
                                         fontSize = 12.sp,
                                         fontWeight = FontWeight.Bold
                                     )
@@ -296,12 +302,12 @@ fun AddSessionDialog(
                         }
                     }
 
-                    // Client / Session Name Input (auto-filled from picked folder name)
+                    // Client / Session Name Input
                     OutlinedTextField(
                         value = clientName,
                         onValueChange = { clientName = it },
                         label = { Text("Nama Sesi / Klien") },
-                        placeholder = { Text("Otomatis terisi dari nama folder") },
+                        placeholder = { Text("Otomatis terisi dari nama folder", color = MonoSubtle) },
                         modifier = Modifier
                             .fillMaxWidth()
                             .testTag("session_client_input"),
@@ -319,7 +325,7 @@ fun AddSessionDialog(
                             Icon(
                                 imageVector = Icons.Default.CalendarToday,
                                 contentDescription = null,
-                                tint = StudioGold,
+                                tint = MonoSilver,
                                 modifier = Modifier.size(18.dp)
                             )
                         },
@@ -331,7 +337,7 @@ fun AddSessionDialog(
                         singleLine = true
                     )
 
-                    // Session Category Dropdown (Material 3 ExposedDropdownMenuBox)
+                    // Session Category Dropdown
                     ExposedDropdownMenuBox(
                         expanded = isCategoryExpanded,
                         onExpandedChange = { isCategoryExpanded = !isCategoryExpanded },
@@ -346,7 +352,7 @@ fun AddSessionDialog(
                                 Icon(
                                     imageVector = Icons.Default.Category,
                                     contentDescription = null,
-                                    tint = StudioGold,
+                                    tint = MonoSilver,
                                     modifier = Modifier.size(18.dp)
                                 )
                             },
@@ -365,7 +371,7 @@ fun AddSessionDialog(
                         ExposedDropdownMenu(
                             expanded = isCategoryExpanded,
                             onDismissRequest = { isCategoryExpanded = false },
-                            modifier = Modifier.background(Color(0xFF222630))
+                            modifier = Modifier.background(MonoSurfaceElevated)
                         ) {
                             categories.forEach { cat ->
                                 val isSelected = (cat == selectedCategory)
@@ -373,7 +379,7 @@ fun AddSessionDialog(
                                     text = {
                                         Text(
                                             text = cat,
-                                            color = if (isSelected) StudioGold else Color.White,
+                                            color = if (isSelected) MonoWhite else MonoSilver,
                                             fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
                                             fontSize = 14.sp
                                         )
@@ -383,7 +389,7 @@ fun AddSessionDialog(
                                             Icon(
                                                 imageVector = Icons.Default.Check,
                                                 contentDescription = null,
-                                                tint = StudioGold,
+                                                tint = MonoWhite,
                                                 modifier = Modifier.size(18.dp)
                                             )
                                         }
@@ -403,7 +409,7 @@ fun AddSessionDialog(
                         value = notes,
                         onValueChange = { notes = it },
                         label = { Text("Catatan Lokasi / Paket") },
-                        placeholder = { Text("Opsional, misal: Gedung Bidakara") },
+                        placeholder = { Text("Opsional, misal: Gedung Bidakara", color = MonoSubtle) },
                         modifier = Modifier.fillMaxWidth(),
                         shape = RoundedCornerShape(12.dp),
                         colors = fieldColors,
@@ -420,12 +426,13 @@ fun AddSessionDialog(
                     OutlinedButton(
                         onClick = onDismiss,
                         shape = RoundedCornerShape(12.dp),
-                        border = BorderStroke(1.dp, Color(0xFF374151)),
+                        border = BorderStroke(1.dp, MonoBorderStrong),
                         modifier = Modifier.heightIn(min = 48.dp)
                     ) {
-                        Text("Batal", color = Color(0xFFD1D5DB))
+                        Text("Batal", color = MonoSilver)
                     }
 
+                    val canSubmit = isFolderSelected && clientName.isNotBlank() && sessionDate.isNotBlank()
                     Button(
                         onClick = {
                             val uri = selectedFolderUri
@@ -444,11 +451,12 @@ fun AddSessionDialog(
                                 )
                             }
                         },
-                        enabled = isFolderSelected && clientName.isNotBlank() && sessionDate.isNotBlank(),
+                        enabled = canSubmit,
                         colors = ButtonDefaults.buttonColors(
-                            containerColor = StudioGold,
-                            disabledContainerColor = Color(0xFF2C3240),
-                            disabledContentColor = Color(0xFF6B7280)
+                            containerColor = MonoWhite,
+                            contentColor = MonoOnWhite,
+                            disabledContainerColor = MonoSurfaceHigh,
+                            disabledContentColor = MonoSubtle
                         ),
                         shape = RoundedCornerShape(12.dp),
                         modifier = Modifier
@@ -457,11 +465,7 @@ fun AddSessionDialog(
                     ) {
                         Text(
                             text = "Publish Folder",
-                            color = if (isFolderSelected && clientName.isNotBlank() && sessionDate.isNotBlank()) {
-                                Color(0xFF121316)
-                            } else {
-                                Color(0xFF9CA3AF)
-                            },
+                            color = if (canSubmit) MonoOnWhite else MonoMuted,
                             fontWeight = FontWeight.Bold
                         )
                     }

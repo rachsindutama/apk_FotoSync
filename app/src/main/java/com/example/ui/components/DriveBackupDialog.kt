@@ -1,6 +1,6 @@
 package com.example.ui.components
 
-import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.CloudDone
 import androidx.compose.material.icons.filled.CloudUpload
 import androidx.compose.material.icons.filled.Favorite
@@ -47,9 +46,16 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.data.model.PhotoItemEntity
 import com.example.data.model.PhotoSessionEntity
-import com.example.ui.theme.CobaltBlue
-import com.example.ui.theme.CrimsonHeart
-import com.example.ui.theme.StudioGold
+import com.example.ui.theme.MonoBorder
+import com.example.ui.theme.MonoBorderStrong
+import com.example.ui.theme.MonoMuted
+import com.example.ui.theme.MonoObsidian
+import com.example.ui.theme.MonoOnWhite
+import com.example.ui.theme.MonoSilver
+import com.example.ui.theme.MonoSurface
+import com.example.ui.theme.MonoSurfaceElevated
+import com.example.ui.theme.MonoSurfaceHigh
+import com.example.ui.theme.MonoWhite
 import com.example.ui.viewmodel.BackupState
 
 @Composable
@@ -79,7 +85,7 @@ fun DriveBackupDialog(
         onDismissRequest = {
             if (backupState !is BackupState.Uploading) onDismiss()
         },
-        containerColor = Color(0xFF181A20),
+        containerColor = MonoSurface,
         shape = RoundedCornerShape(24.dp),
         title = {
             Row(
@@ -89,25 +95,26 @@ fun DriveBackupDialog(
                 Box(
                     modifier = Modifier
                         .size(40.dp)
-                        .background(StudioGold.copy(alpha = 0.15f), CircleShape),
+                        .background(MonoSurfaceElevated, CircleShape)
+                        .border(1.dp, MonoBorderStrong, CircleShape),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
                         imageVector = Icons.Default.CloudUpload,
                         contentDescription = null,
-                        tint = StudioGold
+                        tint = MonoWhite
                     )
                 }
                 Column {
                     Text(
                         text = "Ekspor ke Google Drive",
-                        color = Color.White,
+                        color = MonoWhite,
                         fontSize = 18.sp,
                         fontWeight = FontWeight.Bold
                     )
                     Text(
                         text = "Konfirmasi Cadangan Manual",
-                        color = Color(0xFF9CA3AF),
+                        color = MonoMuted,
                         fontSize = 12.sp
                     )
                 }
@@ -120,12 +127,12 @@ fun DriveBackupDialog(
             ) {
                 when (backupState) {
                     is BackupState.Idle -> {
-                        // Warning banner as requested: "jangan auto upload! / wajib konfirmasi!"
+                        // Warning banner in pure monochrome
                         Box(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .background(Color(0xFF261D10), RoundedCornerShape(12.dp))
-                                .border(1.dp, StudioGold.copy(alpha = 0.4f), RoundedCornerShape(12.dp))
+                                .background(MonoSurfaceElevated, RoundedCornerShape(12.dp))
+                                .border(1.dp, MonoBorderStrong, RoundedCornerShape(12.dp))
                                 .padding(12.dp)
                         ) {
                             Row(
@@ -135,19 +142,19 @@ fun DriveBackupDialog(
                                 Icon(
                                     imageVector = Icons.Default.Warning,
                                     contentDescription = null,
-                                    tint = StudioGold,
+                                    tint = MonoWhite,
                                     modifier = Modifier.size(20.dp)
                                 )
                                 Column {
                                     Text(
                                         text = "Proteksi Kuota & Privasi",
-                                        color = StudioGold,
+                                        color = MonoWhite,
                                         fontSize = 13.sp,
                                         fontWeight = FontWeight.Bold
                                     )
                                     Text(
                                         text = "Sesuai pengaturan, sistem tidak melakukan auto-upload. Konfirmasi Anda dibutuhkan untuk memulai pencadangan.",
-                                        color = Color(0xFFD1D5DB),
+                                        color = MonoSilver,
                                         fontSize = 12.sp
                                     )
                                 }
@@ -158,27 +165,28 @@ fun DriveBackupDialog(
                         Column(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .background(Color(0xFF222630), RoundedCornerShape(12.dp))
+                                .background(MonoObsidian, RoundedCornerShape(12.dp))
+                                .border(1.dp, MonoBorder, RoundedCornerShape(12.dp))
                                 .padding(12.dp)
                         ) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Icon(
                                     imageVector = Icons.Default.Folder,
                                     contentDescription = null,
-                                    tint = CobaltBlue,
+                                    tint = MonoWhite,
                                     modifier = Modifier.size(18.dp)
                                 )
                                 Spacer(modifier = Modifier.width(6.dp))
                                 Text(
                                     text = "Folder Tujuan Google Drive:",
-                                    color = Color(0xFF9CA3AF),
+                                    color = MonoMuted,
                                     fontSize = 11.sp,
                                     fontWeight = FontWeight.SemiBold
                                 )
                             }
                             Text(
                                 text = "FotoSync_Studio/${session.folderName}",
-                                color = Color.White,
+                                color = MonoWhite,
                                 fontSize = 13.sp,
                                 fontWeight = FontWeight.Bold,
                                 modifier = Modifier.padding(top = 4.dp)
@@ -188,7 +196,7 @@ fun DriveBackupDialog(
                         // Options
                         Text(
                             text = "Pilih Cakupan Foto:",
-                            color = Color(0xFF9CA3AF),
+                            color = MonoMuted,
                             fontSize = 13.sp,
                             fontWeight = FontWeight.SemiBold
                         )
@@ -198,7 +206,12 @@ fun DriveBackupDialog(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .clip(RoundedCornerShape(10.dp))
-                                .background(if (!onlyLiked) Color(0xFF2C3240) else Color.Transparent)
+                                .background(if (!onlyLiked) MonoSurfaceHigh else Color.Transparent)
+                                .border(
+                                    1.dp,
+                                    if (!onlyLiked) MonoWhite else MonoBorder,
+                                    RoundedCornerShape(10.dp)
+                                )
                                 .clickable { onlyLiked = false }
                                 .padding(horizontal = 8.dp, vertical = 6.dp),
                             verticalAlignment = Alignment.CenterVertically
@@ -206,19 +219,22 @@ fun DriveBackupDialog(
                             RadioButton(
                                 selected = !onlyLiked,
                                 onClick = { onlyLiked = false },
-                                colors = RadioButtonDefaults.colors(selectedColor = StudioGold)
+                                colors = RadioButtonDefaults.colors(
+                                    selectedColor = MonoWhite,
+                                    unselectedColor = MonoMuted
+                                )
                             )
                             Spacer(modifier = Modifier.width(8.dp))
                             Column {
                                 Text(
                                     text = "Semua Foto Sesi ($totalCount foto)",
-                                    color = Color.White,
+                                    color = MonoWhite,
                                     fontSize = 14.sp,
                                     fontWeight = FontWeight.Medium
                                 )
                                 Text(
                                     text = "Termasuk foto yang belum direview",
-                                    color = Color(0xFF9CA3AF),
+                                    color = MonoMuted,
                                     fontSize = 11.sp
                                 )
                             }
@@ -229,7 +245,12 @@ fun DriveBackupDialog(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .clip(RoundedCornerShape(10.dp))
-                                .background(if (onlyLiked) Color(0xFF2C3240) else Color.Transparent)
+                                .background(if (onlyLiked) MonoSurfaceHigh else Color.Transparent)
+                                .border(
+                                    1.dp,
+                                    if (onlyLiked) MonoWhite else MonoBorder,
+                                    RoundedCornerShape(10.dp)
+                                )
                                 .clickable { onlyLiked = true }
                                 .padding(horizontal = 8.dp, vertical = 6.dp),
                             verticalAlignment = Alignment.CenterVertically
@@ -237,14 +258,17 @@ fun DriveBackupDialog(
                             RadioButton(
                                 selected = onlyLiked,
                                 onClick = { onlyLiked = true },
-                                colors = RadioButtonDefaults.colors(selectedColor = CrimsonHeart)
+                                colors = RadioButtonDefaults.colors(
+                                    selectedColor = MonoWhite,
+                                    unselectedColor = MonoMuted
+                                )
                             )
                             Spacer(modifier = Modifier.width(8.dp))
                             Column {
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     Text(
                                         text = "Foto Favorit Klien Saja ($likedPhotosCount foto)",
-                                        color = Color.White,
+                                        color = MonoWhite,
                                         fontSize = 14.sp,
                                         fontWeight = FontWeight.Medium
                                     )
@@ -252,13 +276,13 @@ fun DriveBackupDialog(
                                     Icon(
                                         imageVector = Icons.Default.Favorite,
                                         contentDescription = null,
-                                        tint = CrimsonHeart,
+                                        tint = MonoWhite,
                                         modifier = Modifier.size(14.dp)
                                     )
                                 }
                                 Text(
                                     text = "Hanya foto yang diberi tanda suka",
-                                    color = Color(0xFF9CA3AF),
+                                    color = MonoMuted,
                                     fontSize = 11.sp
                                 )
                             }
@@ -268,7 +292,8 @@ fun DriveBackupDialog(
                         Box(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .background(Color(0xFF1E222B), RoundedCornerShape(10.dp))
+                                .background(MonoSurfaceElevated, RoundedCornerShape(10.dp))
+                                .border(1.dp, MonoBorder, RoundedCornerShape(10.dp))
                                 .padding(12.dp)
                         ) {
                             Row(
@@ -278,12 +303,12 @@ fun DriveBackupDialog(
                             ) {
                                 Text(
                                     text = "Total Data yang Diunggah:",
-                                    color = Color(0xFF9CA3AF),
+                                    color = MonoMuted,
                                     fontSize = 13.sp
                                 )
                                 Text(
                                     text = "$targetCount File ($sizeMb)",
-                                    color = StudioGold,
+                                    color = MonoWhite,
                                     fontSize = 14.sp,
                                     fontWeight = FontWeight.Bold
                                 )
@@ -302,12 +327,12 @@ fun DriveBackupDialog(
                             Icon(
                                 imageVector = Icons.Default.CloudUpload,
                                 contentDescription = null,
-                                tint = CobaltBlue,
+                                tint = MonoWhite,
                                 modifier = Modifier.size(48.dp)
                             )
                             Text(
                                 text = "Mengunggah Cadangan ke Google Drive...",
-                                color = Color.White,
+                                color = MonoWhite,
                                 fontSize = 15.sp,
                                 fontWeight = FontWeight.Bold
                             )
@@ -317,8 +342,8 @@ fun DriveBackupDialog(
                                     .fillMaxWidth()
                                     .height(8.dp)
                                     .clip(CircleShape),
-                                color = StudioGold,
-                                trackColor = Color(0xFF2C3240)
+                                color = MonoWhite,
+                                trackColor = MonoBorder
                             )
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
@@ -326,12 +351,12 @@ fun DriveBackupDialog(
                             ) {
                                 Text(
                                     text = backupState.currentFile,
-                                    color = Color(0xFF9CA3AF),
+                                    color = MonoMuted,
                                     fontSize = 12.sp
                                 )
                                 Text(
                                     text = "${backupState.uploadedCount}/${backupState.totalCount} File (${(backupState.progress * 100).toInt()}%)",
-                                    color = StudioGold,
+                                    color = MonoWhite,
                                     fontSize = 12.sp,
                                     fontWeight = FontWeight.Bold
                                 )
@@ -350,25 +375,25 @@ fun DriveBackupDialog(
                             Box(
                                 modifier = Modifier
                                     .size(56.dp)
-                                    .background(Color(0xFF065F46), CircleShape),
+                                    .background(MonoWhite, CircleShape),
                                 contentAlignment = Alignment.Center
                             ) {
                                 Icon(
                                     imageVector = Icons.Default.CloudDone,
                                     contentDescription = null,
-                                    tint = Color(0xFF34D399),
+                                    tint = MonoOnWhite,
                                     modifier = Modifier.size(32.dp)
                                 )
                             }
                             Text(
                                 text = "Cadangan Berhasil Diekspor!",
-                                color = Color.White,
+                                color = MonoWhite,
                                 fontSize = 16.sp,
                                 fontWeight = FontWeight.Bold
                             )
                             Text(
                                 text = "${backupState.count} foto berhasil disimpan di ${backupState.folderName}",
-                                color = Color(0xFF9CA3AF),
+                                color = MonoMuted,
                                 fontSize = 13.sp,
                                 textAlign = androidx.compose.ui.text.style.TextAlign.Center
                             )
@@ -376,11 +401,19 @@ fun DriveBackupDialog(
                     }
 
                     is BackupState.Error -> {
-                        Text(
-                            text = backupState.message,
-                            color = CrimsonHeart,
-                            fontSize = 14.sp
-                        )
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .background(MonoSurfaceElevated, RoundedCornerShape(10.dp))
+                                .border(1.dp, MonoWhite, RoundedCornerShape(10.dp))
+                                .padding(12.dp)
+                        ) {
+                            Text(
+                                text = backupState.message,
+                                color = MonoWhite,
+                                fontSize = 14.sp
+                            )
+                        }
                     }
                 }
             }
@@ -390,13 +423,16 @@ fun DriveBackupDialog(
                 is BackupState.Idle -> {
                     Button(
                         onClick = { onConfirmBackup(onlyLiked) },
-                        colors = ButtonDefaults.buttonColors(containerColor = StudioGold),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = MonoWhite,
+                            contentColor = MonoOnWhite
+                        ),
                         shape = RoundedCornerShape(12.dp),
                         modifier = Modifier.testTag("confirm_backup_button")
                     ) {
                         Text(
                             text = "Konfirmasi & Unggah ($targetCount Foto)",
-                            color = Color(0xFF121316),
+                            color = MonoOnWhite,
                             fontWeight = FontWeight.Bold
                         )
                     }
@@ -404,12 +440,15 @@ fun DriveBackupDialog(
                 is BackupState.Success -> {
                     Button(
                         onClick = onDismiss,
-                        colors = ButtonDefaults.buttonColors(containerColor = StudioGold),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = MonoWhite,
+                            contentColor = MonoOnWhite
+                        ),
                         shape = RoundedCornerShape(12.dp)
                     ) {
                         Text(
                             text = "Selesai",
-                            color = Color(0xFF121316),
+                            color = MonoOnWhite,
                             fontWeight = FontWeight.Bold
                         )
                     }
@@ -421,9 +460,10 @@ fun DriveBackupDialog(
             if (backupState is BackupState.Idle) {
                 OutlinedButton(
                     onClick = onDismiss,
+                    border = BorderStroke(1.dp, MonoBorderStrong),
                     shape = RoundedCornerShape(12.dp)
                 ) {
-                    Text("Batal", color = Color(0xFF9CA3AF))
+                    Text("Batal", color = MonoMuted)
                 }
             }
         }

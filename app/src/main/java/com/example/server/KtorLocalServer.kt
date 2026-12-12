@@ -329,21 +329,21 @@ class KtorLocalServer(
     private fun generatePlaceholder(label: String): ByteArray {
         val bitmap = Bitmap.createBitmap(800, 600, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(bitmap)
-        canvas.drawColor(AndroidColor.rgb(22, 24, 31))
+        canvas.drawColor(AndroidColor.rgb(12, 12, 15))
 
         val paint = Paint().apply {
-            color = AndroidColor.rgb(245, 166, 35)
+            color = AndroidColor.rgb(255, 255, 255)
             textSize = 36f
             textAlign = Paint.Align.CENTER
             isAntiAlias = true
         }
-        canvas.drawText("FotoSync Studio", 400f, 260f, paint)
+        canvas.drawText("FotoSYNC Studio", 400f, 260f, paint)
 
-        paint.color = AndroidColor.rgb(240, 240, 245)
+        paint.color = AndroidColor.rgb(228, 228, 231)
         paint.textSize = 28f
         canvas.drawText(label, 400f, 315f, paint)
 
-        paint.color = AndroidColor.rgb(156, 163, 175)
+        paint.color = AndroidColor.rgb(154, 154, 162)
         paint.textSize = 18f
         canvas.drawText("Format RAW / JPEG - Ktor Server Engine", 400f, 360f, paint)
 
@@ -389,22 +389,13 @@ class KtorLocalServer(
             val platName = escapeHtml(plat.displayName)
             val urlHtml = escapeHtml(acc.socialUrl.trim())
             val labelHtml = escapeHtml(acc.socialName.trim().ifBlank { acc.socialUrl.trim() })
-            val bg = when (plat) {
-                SocialPlatform.INSTAGRAM -> "linear-gradient(135deg, #F58529 0%, #DD2A7B 55%, #8134AF 100%)"
-                SocialPlatform.FACEBOOK -> "linear-gradient(135deg, #1877F2 0%, #0E58C8 100%)"
-                SocialPlatform.THREADS -> "linear-gradient(135deg, #1F2937 0%, #090A0D 100%)"
-                SocialPlatform.TIKTOK -> "linear-gradient(135deg, #FE2C55 0%, #111827 100%)"
-                SocialPlatform.YOUTUBE -> "linear-gradient(135deg, #EF4444 0%, #B91C1C 100%)"
-                SocialPlatform.X -> "linear-gradient(135deg, #1F2937 0%, #0B0C10 100%)"
-                SocialPlatform.WEBSITE -> "linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%)"
-            }
             val btnLabel = when (plat) {
                 SocialPlatform.YOUTUBE -> "Subscribe $platName ($labelHtml)"
                 SocialPlatform.WEBSITE -> "Kunjungi Website ($labelHtml)"
                 else -> "Follow $platName ($labelHtml)"
             }
             """
-                <a href="$urlHtml" target="_blank" rel="noopener noreferrer" class="gate-step-link" style="background: $bg; border: 1px solid rgba(255,255,255,0.16);" onclick="handleSocialLinkClick(this)">
+                <a href="$urlHtml" target="_blank" rel="noopener noreferrer" class="gate-step-link" onclick="handleSocialLinkClick(this)">
                     <span>$btnLabel</span>
                 </a>
             """.trimIndent()
@@ -420,14 +411,41 @@ class KtorLocalServer(
             "Untuk melihat dan memilih foto pada sesi <strong>$clientName</strong>, silakan klik tombol di bawah untuk membuka profil resmi <strong>$singlePlat</strong> $studioRefHtml terlebih dahulu."
         }
 
+        val logoMarkSvg = """
+            <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path fill="#FFFFFF" d="M48.2,15.6 H19.5 C11.77,15.6 5.5,21.87 5.5,29.6 V39.5 A2.5,2.5 0 0,0 10.5,39.5 V29.6 C10.5,24.63 14.53,20.6 19.5,20.6 H48.2 Z"/>
+                <path fill="#FFFFFF" d="M48.2,82.6 H19.5 C11.77,82.6 5.5,76.33 5.5,68.6 V58.7 A2.5,2.5 0 0,1 10.5,58.7 V68.6 C10.5,73.57 14.53,77.6 19.5,77.6 H48.2 Z"/>
+                <circle cx="18.6" cy="28.6" r="3.0" fill="#E5E7EB"/>
+                <path fill="#FFFFFF" d="M48.2,26.37 A22.8,22.8 0 0,0 48.2,71.83 V65.40 A16.4,16.4 0 0,1 48.2,32.80 Z"/>
+                <path fill="#D4D4D8" d="M48.2,39.06 A10.2,10.2 0 0,0 48.2,59.14 Z"/>
+                <path fill="#FFFFFF" d="M51.8,51.2 C51.6,28.5 67.0,13.2 93.8,9.8 C79.6,22.2 67.4,35.8 57.4,52.6 C55.2,56.2 53.3,57.8 51.8,57.8 Z"/>
+                <path fill="#FFFFFF" d="M94.8,14.4 C97.0,43.2 87.4,68.4 68.6,79.0 C62.8,82.2 57.0,82.6 51.8,82.6 V73.4 C63.8,70.6 73.6,62.8 80.4,51.2 C73.0,56.2 64.8,59.2 55.6,60.2 C69.0,50.5 80.6,35.8 94.8,14.4 Z"/>
+            </svg>
+        """.trimIndent()
+
+        val faviconSvgUri = "data:image/svg+xml," + java.net.URLEncoder.encode(
+            "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='#0B0C0E'/><g transform='translate(9,10) scale(0.82)'><path fill='#FFFFFF' d='M48.2,15.6 H19.5 C11.77,15.6 5.5,21.87 5.5,29.6 V39.5 A2.5,2.5 0 0,0 10.5,39.5 V29.6 C10.5,24.63 14.53,20.6 19.5,20.6 H48.2 Z'/><path fill='#FFFFFF' d='M48.2,82.6 H19.5 C11.77,82.6 5.5,76.33 5.5,68.6 V58.7 A2.5,2.5 0 0,1 10.5,58.7 V68.6 C10.5,73.57 14.53,77.6 19.5,77.6 H48.2 Z'/><circle cx='18.6' cy='28.6' r='3.0' fill='#E5E7EB'/><path fill='#FFFFFF' d='M48.2,26.37 A22.8,22.8 0 0,0 48.2,71.83 V65.40 A16.4,16.4 0 0,1 48.2,32.80 Z'/><path fill='#D4D4D8' d='M48.2,39.06 A10.2,10.2 0 0,0 48.2,59.14 Z'/><path fill='#FFFFFF' d='M51.8,51.2 C51.6,28.5 67.0,13.2 93.8,9.8 C79.6,22.2 67.4,35.8 57.4,52.6 C55.2,56.2 53.3,57.8 51.8,57.8 Z'/><path fill='#FFFFFF' d='M94.8,14.4 C97.0,43.2 87.4,68.4 68.6,79.0 C62.8,82.2 57.0,82.6 51.8,82.6 V73.4 C63.8,70.6 73.6,62.8 80.4,51.2 C73.0,56.2 64.8,59.2 55.6,60.2 C69.0,50.5 80.6,35.8 94.8,14.4 Z'/></g></svg>",
+            "UTF-8"
+        ).replace("+", "%20")
+
         val headerIdentityHtml = if (hasVendorName) {
             """
-                <div class="vendor-title">$vendorNameHtml</div>
-                <div class="session-subtitle-header">$clientName</div>
+                <div class="brand-badge" title="FotoSYNC">$logoMarkSvg</div>
+                <div class="header-text-col">
+                    <div class="vendor-row">
+                        <div class="vendor-title">$vendorNameHtml</div>
+                        <span class="brand-mini-pill"><span class="brand-foto">Foto</span><span class="brand-sync">SYNC</span></span>
+                    </div>
+                    <div class="session-subtitle-header">$clientName</div>
+                </div>
             """.trimIndent()
         } else {
             """
-                <h1 class="session-title">$clientName</h1>
+                <div class="brand-badge" title="FotoSYNC">$logoMarkSvg</div>
+                <div class="header-text-col">
+                    <div class="brand-wordmark"><span class="brand-foto">Foto</span><span class="brand-sync">SYNC</span></div>
+                    <h1 class="session-subtitle-header">$clientName</h1>
+                </div>
             """.trimIndent()
         }
 
@@ -441,18 +459,19 @@ class KtorLocalServer(
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>$pageTitleHtml</title>
+    <link rel="icon" type="image/svg+xml" href="$faviconSvgUri">
     <style>
         :root {
-            --bg: #0F1014;
-            --surface: #181A20;
-            --surface-elevated: #222630;
-            --gold: #F5A623;
-            --crimson: #E11D48;
-            --blue: #3B82F6;
-            --emerald: #10B981;
-            --text-primary: #F3F4F6;
-            --text-secondary: #9CA3AF;
-            --border: #2C3240;
+            --bg: #09090B;
+            --surface: #121215;
+            --surface-elevated: #1B1B1F;
+            --accent: #FFFFFF;
+            --on-accent: #09090B;
+            --silver: #E4E4E7;
+            --text-primary: #FFFFFF;
+            --text-secondary: #9A9AA2;
+            --border: #2A2A30;
+            --border-strong: #3F3F46;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
         body {
@@ -461,12 +480,12 @@ class KtorLocalServer(
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
             padding-bottom: 100px;
         }
-        /* Mandatory Follow Gate Overlay */
+        /* Mandatory Follow Gate Overlay (Pure Monochrome) */
         .follow-gate-overlay {
             position: fixed;
             inset: 0;
             z-index: 250;
-            background: radial-gradient(circle at top, rgba(245, 166, 35, 0.14), transparent 55%), #0F1014;
+            background: radial-gradient(circle at top, rgba(255, 255, 255, 0.08), transparent 55%), #09090B;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -482,20 +501,32 @@ class KtorLocalServer(
             border: 1px solid var(--border);
             border-radius: 22px;
             padding: 24px 20px;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
             text-align: center;
         }
         .gate-icon-wrap {
-            width: 56px;
-            height: 56px;
-            margin: 0 auto 14px;
-            border-radius: 16px;
-            background: rgba(245, 166, 35, 0.16);
-            border: 1px solid rgba(245, 166, 35, 0.35);
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 10px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, #1A1A1E 0%, #070709 100%);
+            border: 1px solid rgba(255, 255, 255, 0.22);
             display: flex;
             align-items: center;
             justify-content: center;
-            color: var(--gold);
+            padding: 9px;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+        }
+        .gate-icon-wrap svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+        .gate-brand-wordmark {
+            font-size: 16px;
+            line-height: 1.2;
+            margin-bottom: 14px;
+            display: inline-block;
         }
         .gate-title {
             font-size: 20px;
@@ -527,12 +558,12 @@ class KtorLocalServer(
         .gate-studio-name {
             font-size: 16px;
             font-weight: 700;
-            color: var(--gold);
+            color: var(--accent);
             word-break: break-word;
         }
         .gate-studio-url {
             font-size: 12px;
-            color: #93C5FD;
+            color: var(--silver);
             word-break: break-all;
             margin-top: 2px;
         }
@@ -545,17 +576,20 @@ class KtorLocalServer(
             min-height: 48px;
             padding: 12px 16px;
             border-radius: 14px;
-            background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+            background: var(--surface-elevated);
+            border: 1px solid var(--border-strong);
             color: #FFFFFF;
             font-size: 14px;
             font-weight: 700;
             text-decoration: none;
             margin-bottom: 0;
-            transition: transform 0.15s ease, opacity 0.15s ease;
+            transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
         }
         .gate-step-link:active { transform: scale(0.98); }
         .gate-step-link.clicked {
-            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+            background: #232328;
+            border-color: #FFFFFF;
+            color: #FFFFFF;
         }
         .gate-confirm-btn {
             width: 100%;
@@ -563,17 +597,17 @@ class KtorLocalServer(
             padding: 12px 16px;
             border-radius: 14px;
             border: 1px solid var(--border);
-            background: #222630;
-            color: #6B7280;
+            background: var(--surface-elevated);
+            color: #52525B;
             font-size: 14px;
             font-weight: 700;
             cursor: not-allowed;
             transition: all 0.2s ease;
         }
         .gate-confirm-btn.ready {
-            background: linear-gradient(135deg, var(--gold) 0%, #D97706 100%);
-            border-color: var(--gold);
-            color: #121316;
+            background: var(--accent);
+            border-color: var(--accent);
+            color: var(--on-accent);
             cursor: pointer;
         }
         .gate-helper {
@@ -583,7 +617,7 @@ class KtorLocalServer(
         }
 
         header {
-            background: rgba(18, 20, 26, 0.92);
+            background: rgba(18, 18, 21, 0.94);
             border-bottom: 1px solid var(--border);
             padding: 12px 16px;
             position: sticky;
@@ -597,14 +631,71 @@ class KtorLocalServer(
         }
         .header-identity {
             display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+            flex: 1;
+        }
+        .brand-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #1A1A1E 0%, #070709 100%);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4px;
+            flex-shrink: 0;
+        }
+        .brand-badge svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+        .header-text-col {
+            display: flex;
             flex-direction: column;
             min-width: 0;
             flex: 1;
         }
+        .brand-wordmark {
+            font-size: 16px;
+            line-height: 1.2;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .brand-foto {
+            font-weight: 300;
+            color: #E4E4E7;
+            letter-spacing: -0.2px;
+        }
+        .brand-sync {
+            font-weight: 800;
+            color: #FFFFFF;
+            letter-spacing: 0.9px;
+        }
+        .vendor-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            min-width: 0;
+        }
+        .brand-mini-pill {
+            font-size: 10px;
+            line-height: 1;
+            padding: 3px 6px;
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            flex-shrink: 0;
+        }
         .vendor-title {
             font-size: 15px;
             font-weight: 800;
-            color: var(--gold);
+            color: var(--accent);
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -612,7 +703,7 @@ class KtorLocalServer(
         }
         .session-subtitle-header {
             font-size: 12px;
-            font-weight: 600;
+            font-weight: 500;
             color: var(--text-secondary);
             white-space: nowrap;
             overflow: hidden;
@@ -634,10 +725,10 @@ class KtorLocalServer(
             gap: 6px;
             padding: 4px 10px;
             border-radius: 999px;
-            background: rgba(16, 185, 129, 0.12);
-            border: 1px solid rgba(16, 185, 129, 0.28);
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.25);
             font-size: 12px;
-            color: var(--emerald);
+            color: #FFFFFF;
             font-weight: 600;
             flex-shrink: 0;
             white-space: nowrap;
@@ -645,7 +736,7 @@ class KtorLocalServer(
         .live-dot {
             width: 7px;
             height: 7px;
-            background-color: var(--emerald);
+            background-color: #FFFFFF;
             border-radius: 50%;
         }
         .tabs {
@@ -670,14 +761,14 @@ class KtorLocalServer(
             white-space: nowrap;
         }
         .tab-btn.active {
-            background: var(--gold);
-            color: #121316;
-            border-color: var(--gold);
+            background: var(--accent);
+            color: var(--on-accent);
+            border-color: var(--accent);
         }
         .tab-btn.active.tab-liked {
-            background: var(--crimson);
-            color: white;
-            border-color: var(--crimson);
+            background: var(--accent);
+            color: var(--on-accent);
+            border-color: var(--accent);
         }
         .gallery-container {
             padding: 12px 16px;
@@ -699,11 +790,14 @@ class KtorLocalServer(
             display: flex;
             flex-direction: column;
         }
+        .photo-card.is-liked {
+            border-color: #FFFFFF;
+        }
         .photo-thumb-wrap {
             position: relative;
             width: 100%;
             padding-top: 75%;
-            background: #121318;
+            background: #09090B;
             cursor: pointer;
         }
         .photo-thumb {
@@ -726,24 +820,27 @@ class KtorLocalServer(
             width: 36px;
             height: 36px;
             border-radius: 50%;
-            background: rgba(18, 19, 24, 0.85);
+            background: rgba(9, 9, 11, 0.85);
             backdrop-filter: blur(8px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            color: #FFFFFF;
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
             text-decoration: none;
-            transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), background 0.15s ease, color 0.15s ease;
         }
         .like-badge-btn.liked {
-            background: var(--crimson);
-            border-color: var(--crimson);
+            background: #FFFFFF;
+            border-color: #FFFFFF;
+            color: #09090B;
             transform: scale(1.06);
         }
         .dl-badge-btn:hover {
-            background: var(--blue);
+            background: #FFFFFF;
+            color: #09090B;
+            border-color: #FFFFFF;
         }
         .photo-footer {
             padding: 8px 10px;
@@ -755,6 +852,7 @@ class KtorLocalServer(
         }
         .photo-name {
             font-weight: 600;
+            color: var(--silver);
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -765,7 +863,7 @@ class KtorLocalServer(
             bottom: 0;
             left: 0;
             right: 0;
-            background: rgba(24, 26, 32, 0.96);
+            background: rgba(18, 18, 21, 0.96);
             backdrop-filter: blur(14px);
             border-top: 1px solid var(--border);
             padding: 10px 16px;
@@ -777,13 +875,14 @@ class KtorLocalServer(
         }
         .summary-text {
             font-size: 12px;
+            color: var(--text-secondary);
             display: flex;
             flex-direction: column;
         }
         .summary-count {
             font-size: 16px;
             font-weight: 800;
-            color: var(--crimson);
+            color: var(--accent);
         }
         .bottom-btns {
             display: flex;
@@ -791,13 +890,13 @@ class KtorLocalServer(
             align-items: center;
         }
         .dl-zip-btn {
-            background: linear-gradient(135deg, var(--blue) 0%, #1D4ED8 100%);
-            color: white;
+            background: var(--accent);
+            color: var(--on-accent);
             font-weight: 700;
             font-size: 12px;
             padding: 9px 14px;
             border-radius: 10px;
-            border: none;
+            border: 1px solid var(--accent);
             cursor: pointer;
             text-decoration: none;
             display: flex;
@@ -829,9 +928,9 @@ class KtorLocalServer(
             align-items: center;
         }
         .lightbox-close {
-            background: rgba(255,255,255,0.15);
-            border: none;
-            color: white;
+            background: rgba(255,255,255,0.14);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: #FFFFFF;
             padding: 8px 14px;
             border-radius: 20px;
             font-size: 14px;
@@ -846,9 +945,9 @@ class KtorLocalServer(
         }
         .lightbox-nav-btn {
             position: absolute;
-            background: rgba(255, 255, 255, 0.15);
-            color: white;
-            border: none;
+            background: rgba(255, 255, 255, 0.14);
+            color: #FFFFFF;
+            border: 1px solid rgba(255, 255, 255, 0.2);
             width: 48px;
             height: 48px;
             border-radius: 50%;
@@ -860,7 +959,7 @@ class KtorLocalServer(
             z-index: 110;
             transition: background 0.2s;
         }
-        .lightbox-nav-btn:hover { background: rgba(255, 255, 255, 0.3); }
+        .lightbox-nav-btn:hover { background: rgba(255, 255, 255, 0.28); }
         .lightbox-nav-btn.prev { left: 10px; }
         .lightbox-nav-btn.next { right: 10px; }
         .lightbox-footer {
@@ -872,9 +971,9 @@ class KtorLocalServer(
             flex-wrap: wrap;
         }
         .lightbox-like-btn {
-            background: var(--surface);
-            border: 2px solid var(--border);
-            color: white;
+            background: var(--surface-elevated);
+            border: 1.5px solid var(--border-strong);
+            color: #FFFFFF;
             padding: 11px 22px;
             border-radius: 30px;
             font-size: 15px;
@@ -885,12 +984,13 @@ class KtorLocalServer(
             cursor: pointer;
         }
         .lightbox-like-btn.liked {
-            background: var(--crimson);
-            border-color: var(--crimson);
+            background: #FFFFFF;
+            border-color: #FFFFFF;
+            color: #09090B;
         }
         .lightbox-dl-btn {
-            background: var(--blue);
-            color: white;
+            background: #FFFFFF;
+            color: #09090B;
             padding: 11px 22px;
             border-radius: 30px;
             font-size: 15px;
@@ -918,13 +1018,9 @@ class KtorLocalServer(
     <div id="followGateOverlay" class="follow-gate-overlay" style="display:$gateDisplayStyle;">
         <div class="follow-gate-card">
             <div class="gate-icon-wrap">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                    <circle cx="8.5" cy="7" r="4"></circle>
-                    <line x1="20" y1="8" x2="20" y2="14"></line>
-                    <line x1="23" y1="11" x2="17" y2="11"></line>
-                </svg>
+                $logoMarkSvg
             </div>
+            <div class="gate-brand-wordmark"><span class="brand-foto">Foto</span><span class="brand-sync">SYNC</span></div>
             <h2 class="gate-title">$gateTitleHtml</h2>
             <p class="gate-subtitle">
                 $gateSubtitleHtml
@@ -963,7 +1059,7 @@ class KtorLocalServer(
             <div id="photoGrid" class="photo-grid"></div>
             <div id="emptyView" class="empty-state" style="display:none;">
                 <div class="empty-icon">
-                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="1.5">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#9A9AA2" stroke-width="1.5">
                         <rect x="3" y="3" width="18" height="18" rx="3"></rect>
                         <circle cx="8.5" cy="8.5" r="1.5"></circle>
                         <polyline points="21 15 16 10 5 21"></polyline>
@@ -1180,7 +1276,7 @@ class KtorLocalServer(
 
             list.forEach(photo => {
                 const card = document.createElement('div');
-                card.className = 'photo-card';
+                card.className = 'photo-card' + (photo.isClientLiked ? ' is-liked' : '');
 
                 const thumbWrap = document.createElement('div');
                 thumbWrap.className = 'photo-thumb-wrap';
@@ -1209,7 +1305,7 @@ class KtorLocalServer(
 
                 const likeBtn = document.createElement('button');
                 likeBtn.className = 'like-badge-btn' + (photo.isClientLiked ? ' liked' : '');
-                const heartFill = photo.isClientLiked ? '#FFFFFF' : 'none';
+                const heartFill = photo.isClientLiked ? '#09090B' : 'none';
                 likeBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="' + heartFill + '" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>';
                 likeBtn.title = 'Tandai Favorit';
                 likeBtn.onclick = (e) => {
@@ -1328,7 +1424,7 @@ class KtorLocalServer(
 
             if (isLiked) {
                 btn.classList.add('liked');
-                svg.setAttribute('fill', '#FFFFFF');
+                svg.setAttribute('fill', '#09090B');
                 text.innerText = 'Disukai';
             } else {
                 btn.classList.remove('liked');

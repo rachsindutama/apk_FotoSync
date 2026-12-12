@@ -106,15 +106,23 @@ import com.example.ui.components.AddSessionDialog
 import com.example.ui.components.ClientServerDialog
 import com.example.ui.components.DownloadExportDialog
 import com.example.ui.components.DriveBackupDialog
+import com.example.ui.components.FotoSyncLogoMark
+import com.example.ui.components.FotoSyncWordmark
 import com.example.ui.components.PhotoCard
 import com.example.ui.components.PhotoCarouselDialog
 import com.example.ui.components.SessionCard
 import com.example.ui.components.StudioSocialSettingsDialog
-import com.example.ui.theme.CobaltBlue
-import com.example.ui.theme.CrimsonHeart
-import com.example.ui.theme.DarkroomBase
-import com.example.ui.theme.DarkroomSurface
-import com.example.ui.theme.StudioGold
+import com.example.ui.theme.MonoBorder
+import com.example.ui.theme.MonoBorderStrong
+import com.example.ui.theme.MonoMuted
+import com.example.ui.theme.MonoObsidian
+import com.example.ui.theme.MonoOnWhite
+import com.example.ui.theme.MonoSilver
+import com.example.ui.theme.MonoSubtle
+import com.example.ui.theme.MonoSurface
+import com.example.ui.theme.MonoSurfaceElevated
+import com.example.ui.theme.MonoSurfaceHigh
+import com.example.ui.theme.MonoWhite
 import com.example.ui.viewmodel.FotoSyncViewModel
 import com.example.ui.viewmodel.PhotoFilter
 import kotlinx.coroutines.delay
@@ -196,7 +204,7 @@ fun FotoSyncApp(
         modifier = Modifier
             .fillMaxSize()
             .windowInsetsPadding(WindowInsets.safeDrawing),
-        containerColor = DarkroomBase,
+        containerColor = MonoObsidian,
         topBar = {
             TopStudioHeader(
                 activeSession = activeSession,
@@ -244,12 +252,13 @@ fun FotoSyncApp(
                     .fillMaxSize()
                     .padding(padding)
             ) {
-            // Live Client Connection Alert Banner
+            // Live Client Connection Alert Banner (Pure Monochrome)
             if (clientConnectedEvent != null) {
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .background(Color(0xFF064E3B))
+                        .background(MonoSurfaceElevated)
+                        .border(1.dp, MonoBorderStrong)
                         .padding(horizontal = 16.dp, vertical = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.SpaceBetween
@@ -261,13 +270,13 @@ fun FotoSyncApp(
                         Icon(
                             imageVector = Icons.Default.Wifi,
                             contentDescription = null,
-                            tint = Color(0xFF34D399),
+                            tint = MonoWhite,
                             modifier = Modifier.size(16.dp)
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
                             text = "Klien terhubung via pemindaian QR code ($clientConnectedEvent)",
-                            color = Color.White,
+                            color = MonoWhite,
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Bold,
                             maxLines = 1,
@@ -281,7 +290,7 @@ fun FotoSyncApp(
                         Icon(
                             imageVector = Icons.Default.Close,
                             contentDescription = "Tutup",
-                            tint = Color.White,
+                            tint = MonoSilver,
                             modifier = Modifier.size(16.dp)
                         )
                     }
@@ -291,30 +300,36 @@ fun FotoSyncApp(
             // Main Navigation Tabs (Galeri Foto vs Folder Sesi Tanggal)
             TabRow(
                 selectedTabIndex = activeMainTab,
-                containerColor = DarkroomSurface,
-                contentColor = StudioGold,
+                containerColor = MonoSurface,
+                contentColor = MonoWhite,
+                divider = {
+                    androidx.compose.material3.HorizontalDivider(color = MonoBorder)
+                },
                 indicator = { tabPositions ->
                     TabRowDefaults.SecondaryIndicator(
                         Modifier.tabIndicatorOffset(tabPositions[activeMainTab]),
-                        color = StudioGold,
-                        height = 3.dp
+                        color = MonoWhite,
+                        height = 2.5.dp
                     )
                 }
             ) {
                 Tab(
                     selected = activeMainTab == 0,
                     onClick = { activeMainTab = 0 },
+                    selectedContentColor = MonoWhite,
+                    unselectedContentColor = MonoMuted,
                     text = {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Icon(
                                 imageVector = Icons.Default.PhotoLibrary,
                                 contentDescription = null,
                                 modifier = Modifier.size(16.dp),
-                                tint = if (activeMainTab == 0) StudioGold else Color(0xFF9CA3AF)
+                                tint = if (activeMainTab == 0) MonoWhite else MonoMuted
                             )
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(
                                 "Galeri Foto",
+                                color = if (activeMainTab == 0) MonoWhite else MonoMuted,
                                 fontWeight = if (activeMainTab == 0) FontWeight.Bold else FontWeight.Normal
                             )
                         }
@@ -323,17 +338,20 @@ fun FotoSyncApp(
                 Tab(
                     selected = activeMainTab == 1,
                     onClick = { activeMainTab = 1 },
+                    selectedContentColor = MonoWhite,
+                    unselectedContentColor = MonoMuted,
                     text = {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Icon(
                                 imageVector = Icons.Default.CalendarMonth,
                                 contentDescription = null,
                                 modifier = Modifier.size(16.dp),
-                                tint = if (activeMainTab == 1) StudioGold else Color(0xFF9CA3AF)
+                                tint = if (activeMainTab == 1) MonoWhite else MonoMuted
                             )
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(
                                 "Folder Tanggal (${allSessions.size})",
+                                color = if (activeMainTab == 1) MonoWhite else MonoMuted,
                                 fontWeight = if (activeMainTab == 1) FontWeight.Bold else FontWeight.Normal
                             )
                         }
@@ -488,8 +506,8 @@ fun TopStudioHeader(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .background(DarkroomSurface)
-            .border(1.dp, Color(0xFF2C3240))
+            .background(MonoSurface)
+            .border(1.dp, MonoBorder)
             .padding(horizontal = 16.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween
@@ -499,51 +517,37 @@ fun TopStudioHeader(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier.weight(1f)
         ) {
-            Box(
-                modifier = Modifier
-                    .size(40.dp)
-                    .background(
-                        Brush.linearGradient(listOf(StudioGold, Color(0xFFD48806))),
-                        RoundedCornerShape(10.dp)
-                    ),
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(
-                    imageVector = Icons.Default.Folder,
-                    contentDescription = null,
-                    tint = Color(0xFF121316),
-                    modifier = Modifier.size(24.dp)
-                )
-            }
+            FotoSyncLogoMark(
+                size = 40.dp,
+                cornerRadius = 11.dp,
+                modifier = Modifier.testTag("top_bar_brand_logo")
+            )
 
             Spacer(modifier = Modifier.width(12.dp))
 
             Column {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        text = "FotoSync",
-                        color = Color.White,
-                        fontSize = 16.sp,
-                        fontWeight = FontWeight.Bold
-                    )
+                    FotoSyncWordmark(fontSize = 17.sp)
                     Spacer(modifier = Modifier.width(6.dp))
                     Box(
                         modifier = Modifier
-                            .background(StudioGold.copy(alpha = 0.2f), RoundedCornerShape(4.dp))
-                            .padding(horizontal = 6.dp, vertical = 2.dp)
+                            .background(MonoWhite.copy(alpha = 0.08f), RoundedCornerShape(4.dp))
+                            .border(0.75.dp, MonoWhite.copy(alpha = 0.22f), RoundedCornerShape(4.dp))
+                            .padding(horizontal = 5.dp, vertical = 1.5.dp)
                     ) {
                         Text(
                             text = "PRO",
-                            color = StudioGold,
-                            fontSize = 10.sp,
-                            fontWeight = FontWeight.ExtraBold
+                            color = MonoSilver,
+                            fontSize = 9.sp,
+                            fontWeight = FontWeight.Bold,
+                            letterSpacing = 0.6.sp
                         )
                     }
                 }
                 // Nama folder tepat di bawah title brand (tanpa ikon folder, kontras rendah)
                 Text(
                     text = activeSession?.folderName ?: "Belum ada sesi",
-                    color = Color(0xFF9CA3AF),
+                    color = MonoMuted,
                     fontSize = 11.sp,
                     fontWeight = FontWeight.Normal,
                     maxLines = 1,
@@ -568,7 +572,7 @@ fun TopStudioHeader(
                     Icon(
                         imageVector = Icons.Default.Public,
                         contentDescription = "Atur Vendor & Sosmed Studio",
-                        tint = if (socialProfile.hasAnyIdentityOrSocial) StudioGold else Color(0xFF9CA3AF),
+                        tint = if (socialProfile.hasAnyIdentityOrSocial) MonoWhite else MonoMuted,
                         modifier = Modifier.size(22.dp)
                     )
                     if (socialProfile.isConfigured) {
@@ -576,18 +580,19 @@ fun TopStudioHeader(
                             modifier = Modifier
                                 .size(8.dp)
                                 .align(Alignment.TopEnd)
-                                .background(Color(0xFF10B981), CircleShape)
+                                .background(MonoWhite, CircleShape)
+                                .border(1.dp, MonoObsidian, CircleShape)
                         )
                     }
                 }
             }
 
-            // Tombol Unduh di kanan atas
+            // Tombol Unduh di kanan atas (Monokrom Putih-Hitam)
             if (activeSession != null) {
                 Box(
                     modifier = Modifier
                         .clip(RoundedCornerShape(8.dp))
-                        .background(CobaltBlue)
+                        .background(MonoWhite)
                         .clickable(onClick = onOpenDownload)
                         .padding(horizontal = 10.dp, vertical = 6.dp)
                         .testTag("top_bar_download_btn")
@@ -596,13 +601,13 @@ fun TopStudioHeader(
                         Icon(
                             imageVector = Icons.Default.Download,
                             contentDescription = "Unduh File",
-                            tint = Color.White,
+                            tint = MonoOnWhite,
                             modifier = Modifier.size(15.dp)
                         )
                         Spacer(modifier = Modifier.width(5.dp))
                         Text(
                             text = "Unduh",
-                            color = Color.White,
+                            color = MonoOnWhite,
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Bold
                         )
@@ -650,7 +655,8 @@ fun SpeedDialFab(
                     SpeedDialActionItem(
                         label = "Impor Foto ke Sesi",
                         icon = Icons.Default.AddPhotoAlternate,
-                        containerColor = CobaltBlue,
+                        containerColor = MonoSurfaceHigh,
+                        contentColor = MonoWhite,
                         testTag = "speed_dial_import_photos",
                         onClick = onImportPhotos
                     )
@@ -660,7 +666,8 @@ fun SpeedDialFab(
                 SpeedDialActionItem(
                     label = "Unduh & Ekspor Foto (ZIP)",
                     icon = Icons.Default.Download,
-                    containerColor = Color(0xFF2563EB),
+                    containerColor = MonoSurfaceHigh,
+                    contentColor = MonoWhite,
                     testTag = "speed_dial_download",
                     onClick = onOpenDownload
                 )
@@ -669,7 +676,8 @@ fun SpeedDialFab(
                 SpeedDialActionItem(
                     label = "Sosmed & Web Studio",
                     icon = Icons.Default.Public,
-                    containerColor = Color(0xFF059669),
+                    containerColor = MonoSurfaceHigh,
+                    contentColor = MonoWhite,
                     testTag = "speed_dial_social_settings",
                     onClick = onOpenSocialSettings
                 )
@@ -678,22 +686,29 @@ fun SpeedDialFab(
                 SpeedDialActionItem(
                     label = "Publish Folder Baru",
                     icon = Icons.Default.CreateNewFolder,
-                    containerColor = StudioGold,
-                    contentColor = Color(0xFF121316),
+                    containerColor = MonoWhite,
+                    contentColor = MonoOnWhite,
                     testTag = "speed_dial_add_session",
                     onClick = onOpenAddSession
                 )
             }
         }
 
-        // Primary Speed Dial Floating Action Button
+        // Primary Speed Dial Floating Action Button (Pure Monochrome White)
         FloatingActionButton(
             onClick = onToggle,
-            containerColor = if (isServerRunning) CrimsonHeart else StudioGold,
-            contentColor = if (isServerRunning) Color.White else Color(0xFF121316),
+            containerColor = MonoWhite,
+            contentColor = MonoOnWhite,
             shape = CircleShape,
             modifier = Modifier
                 .size(56.dp)
+                .then(
+                    if (isServerRunning) {
+                        Modifier.border(2.dp, MonoBorderStrong, CircleShape)
+                    } else {
+                        Modifier
+                    }
+                )
                 .testTag("primary_speed_dial_fab")
         ) {
             Icon(
@@ -712,7 +727,7 @@ fun SpeedDialActionItem(
     label: String,
     icon: androidx.compose.ui.graphics.vector.ImageVector,
     containerColor: Color,
-    contentColor: Color = Color.White,
+    contentColor: Color = MonoWhite,
     badgeText: String? = null,
     testTag: String,
     onClick: () -> Unit
@@ -725,8 +740,8 @@ fun SpeedDialActionItem(
         // Label pill
         Card(
             shape = RoundedCornerShape(8.dp),
-            colors = CardDefaults.cardColors(containerColor = DarkroomSurface),
-            border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF2C3240)),
+            colors = CardDefaults.cardColors(containerColor = MonoSurface),
+            border = androidx.compose.foundation.BorderStroke(1.dp, MonoBorder),
             elevation = CardDefaults.cardElevation(defaultElevation = 6.dp),
             modifier = Modifier.clickable(onClick = onClick)
         ) {
@@ -736,7 +751,7 @@ fun SpeedDialActionItem(
             ) {
                 Text(
                     text = label,
-                    color = Color.White,
+                    color = MonoWhite,
                     fontSize = 12.sp,
                     fontWeight = FontWeight.SemiBold
                 )
@@ -744,12 +759,12 @@ fun SpeedDialActionItem(
                     Spacer(modifier = Modifier.width(6.dp))
                     Box(
                         modifier = Modifier
-                            .background(CrimsonHeart, CircleShape)
+                            .background(MonoWhite, CircleShape)
                             .padding(horizontal = 6.dp, vertical = 2.dp)
                     ) {
                         Text(
                             text = badgeText,
-                            color = Color.White,
+                            color = MonoOnWhite,
                             fontSize = 10.sp,
                             fontWeight = FontWeight.Bold
                         )
@@ -768,6 +783,7 @@ fun SpeedDialActionItem(
             shape = CircleShape,
             modifier = Modifier
                 .size(44.dp)
+                .border(1.dp, MonoBorderStrong, CircleShape)
                 .testTag(testTag)
         ) {
             Icon(
@@ -809,30 +825,41 @@ fun PhotoGallerySection(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(16.dp)
                 ) {
-                    Icon(
-                        imageVector = Icons.Default.Folder,
-                        contentDescription = null,
-                        tint = StudioGold,
-                        modifier = Modifier.size(64.dp)
-                    )
+                    Box(
+                        modifier = Modifier
+                            .size(84.dp)
+                            .background(MonoSurfaceElevated, CircleShape)
+                            .border(1.dp, MonoBorder, CircleShape),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Folder,
+                            contentDescription = null,
+                            tint = MonoWhite,
+                            modifier = Modifier.size(42.dp)
+                        )
+                    }
                     Text(
                         text = "Belum Ada Sesi Pemotretan",
-                        color = Color.White,
+                        color = MonoWhite,
                         fontSize = 18.sp,
                         fontWeight = FontWeight.Bold
                     )
                     Text(
                         text = "Pilih folder foto yang sudah ada di memori perangkat untuk mulai mempublikasikan dan menyinkronkan foto.",
-                        color = Color(0xFF9CA3AF),
+                        color = MonoMuted,
                         fontSize = 13.sp,
                         textAlign = androidx.compose.ui.text.style.TextAlign.Center
                     )
                     Button(
                         onClick = onOpenAddSession,
-                        colors = ButtonDefaults.buttonColors(containerColor = StudioGold),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = MonoWhite,
+                            contentColor = MonoOnWhite
+                        ),
                         shape = RoundedCornerShape(12.dp)
                     ) {
-                        Text("Pilih Folder & Publish", color = Color(0xFF121316), fontWeight = FontWeight.Bold)
+                        Text("Pilih Folder & Publish", color = MonoOnWhite, fontWeight = FontWeight.Bold)
                     }
                 }
             }
@@ -859,7 +886,6 @@ fun PhotoGallerySection(
                 FilterChipItem(
                     label = "Disukai Guest",
                     isSelected = photoFilter == PhotoFilter.CLIENT_LIKED && selectedGuestKey == null,
-                    activeColor = CrimsonHeart,
                     onClick = { onSelectMainFilter(PhotoFilter.CLIENT_LIKED) }
                 )
             }
@@ -867,7 +893,6 @@ fun PhotoGallerySection(
                 FilterChipItem(
                     label = "${guest.clientIp} (${guest.likedCount})",
                     isSelected = selectedGuestKey == guest.clientKey && photoFilter == PhotoFilter.CLIENT_LIKED,
-                    activeColor = CobaltBlue,
                     onClick = { onToggleGuestChip(guest.clientKey) }
                 )
             }
@@ -888,18 +913,18 @@ fun PhotoGallerySection(
                     Icon(
                         imageVector = Icons.Default.PhotoLibrary,
                         contentDescription = null,
-                        tint = Color(0xFF4B5563),
+                        tint = MonoSubtle,
                         modifier = Modifier.size(48.dp)
                     )
                     Text(
                         text = "Belum Ada Foto pada Sesi Ini",
-                        color = Color.White,
+                        color = MonoWhite,
                         fontSize = 15.sp,
                         fontWeight = FontWeight.SemiBold
                     )
                     Text(
                         text = "Foto yang Anda salin langsung ke folder penyimpanan dari aplikasi lain akan otomatis langsung dibaca dan muncul di sini.",
-                        color = Color(0xFF9CA3AF),
+                        color = MonoMuted,
                         fontSize = 12.sp,
                         textAlign = androidx.compose.ui.text.style.TextAlign.Center
                     )
@@ -933,16 +958,15 @@ fun PhotoGallerySection(
 fun FilterChipItem(
     label: String,
     isSelected: Boolean,
-    activeColor: Color = StudioGold,
     onClick: () -> Unit
 ) {
     Box(
         modifier = Modifier
             .clip(RoundedCornerShape(20.dp))
-            .background(if (isSelected) activeColor else Color(0xFF222630))
+            .background(if (isSelected) MonoWhite else MonoSurfaceElevated)
             .border(
                 1.dp,
-                if (isSelected) activeColor else Color(0xFF2C3240),
+                if (isSelected) MonoWhite else MonoBorder,
                 RoundedCornerShape(20.dp)
             )
             .clickable(onClick = onClick)
@@ -950,7 +974,7 @@ fun FilterChipItem(
     ) {
         Text(
             text = label,
-            color = if (isSelected) (if (activeColor == StudioGold) Color(0xFF121316) else Color.White) else Color(0xFFD1D5DB),
+            color = if (isSelected) MonoOnWhite else MonoSilver,
             fontSize = 12.sp,
             fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium
         )
@@ -985,26 +1009,29 @@ fun SessionsListSection(
             Column {
                 Text(
                     text = "Daftar Folder",
-                    color = Color.White,
+                    color = MonoWhite,
                     fontSize = 16.sp,
                     fontWeight = FontWeight.Bold
                 )
                 Text(
                     text = "Urutan berdasarkan tanggal",
-                    color = Color(0xFF9CA3AF),
+                    color = MonoMuted,
                     fontSize = 12.sp
                 )
             }
 
             Button(
                 onClick = onOpenAddSession,
-                colors = ButtonDefaults.buttonColors(containerColor = StudioGold),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = MonoWhite,
+                    contentColor = MonoOnWhite
+                ),
                 shape = RoundedCornerShape(10.dp)
             ) {
                 Icon(
                     imageVector = Icons.Default.CreateNewFolder,
                     contentDescription = null,
-                    tint = Color(0xFF121316),
+                    tint = MonoOnWhite,
                     modifier = Modifier.size(16.dp)
                 )
             }
@@ -1026,18 +1053,18 @@ fun SessionsListSection(
                     Icon(
                         imageVector = Icons.Default.Folder,
                         contentDescription = null,
-                        tint = Color(0xFF4B5563),
+                        tint = MonoSubtle,
                         modifier = Modifier.size(56.dp)
                     )
                     Text(
                         text = "Belum Ada Folder Sesi",
-                        color = Color.White,
+                        color = MonoWhite,
                         fontSize = 16.sp,
                         fontWeight = FontWeight.Bold
                     )
                     Text(
                         text = "Kelola foto Anda berdasarkan tanggal pemotretan untuk kemudahan pengarsipan.",
-                        color = Color(0xFF9CA3AF),
+                        color = MonoMuted,
                         fontSize = 12.sp,
                         textAlign = androidx.compose.ui.text.style.TextAlign.Center
                     )
@@ -1071,19 +1098,19 @@ fun SessionsListSection(
         val s = sessionToDelete!!
         AlertDialog(
             onDismissRequest = { sessionToDelete = null },
-            containerColor = DarkroomSurface,
+            containerColor = MonoSurface,
             icon = {
                 Icon(
                     imageVector = Icons.Default.Delete,
                     contentDescription = null,
-                    tint = CrimsonHeart,
+                    tint = MonoWhite,
                     modifier = Modifier.size(32.dp)
                 )
             },
             title = {
                 Text(
                     text = "Hapus Sesi \"${s.clientName}\"?",
-                    color = Color.White,
+                    color = MonoWhite,
                     fontWeight = FontWeight.Bold,
                     fontSize = 18.sp
                 )
@@ -1091,7 +1118,7 @@ fun SessionsListSection(
             text = {
                 Text(
                     text = "Sesi ini hanya akan dihapus dari daftar FotoSync. Folder dan file foto asli di memori perangkat (${s.folderName}) tetap aman dan tidak akan dihapus.",
-                    color = Color(0xFFD1D5DB),
+                    color = MonoSilver,
                     fontSize = 14.sp
                 )
             },
@@ -1102,15 +1129,18 @@ fun SessionsListSection(
                         sessionToDelete = null
                         onDeleteSession(id)
                     },
-                    colors = ButtonDefaults.buttonColors(containerColor = CrimsonHeart),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = MonoWhite,
+                        contentColor = MonoOnWhite
+                    ),
                     shape = RoundedCornerShape(8.dp)
                 ) {
-                    Text("Hapus Sesi", color = Color.White, fontWeight = FontWeight.Bold)
+                    Text("Hapus Sesi", color = MonoOnWhite, fontWeight = FontWeight.Bold)
                 }
             },
             dismissButton = {
                 androidx.compose.material3.TextButton(onClick = { sessionToDelete = null }) {
-                    Text("Batal", color = Color(0xFF9CA3AF))
+                    Text("Batal", color = MonoMuted)
                 }
             }
         )
